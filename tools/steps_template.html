@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AngelWing Seraph 600 – build steps</title>
+<style>
+  :root { --acc: #f5a02a; --bg: #141a24; --panel: #1c2431; --line: rgba(255,255,255,.12); --txt: #e8edf4; --mut: #9fb0c4; }
+  html, body { margin: 0; height: 100%; font: 14px/1.5 -apple-system, "Segoe UI", Helvetica, Arial, sans-serif; color: var(--txt); background: var(--bg); }
+  #app { display: flex; flex-direction: column; height: 100%; }
+  #stage { position: relative; flex: 1 1 auto; min-height: 240px; background: radial-gradient(ellipse at 50% 40%, #33435a 0%, #1a2230 65%, #10151e 100%); overflow: hidden; }
+  canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; cursor: grab; }
+  .lab { position: absolute; transform: translate(-50%, -100%); padding: 2px 8px; border-radius: 6px; background: rgba(12, 16, 24, .86); border: 1px solid var(--line);
+         font-size: 12px; white-space: nowrap; pointer-events: none; margin-top: -10px; }
+  .lab::after { content: ""; position: absolute; left: 50%; top: 100%; width: 1px; height: var(--lead, 10px); background: rgba(255,255,255,.6); }
+  .lab.new { border-color: var(--acc); color: #ffd9a0; }
+  #stepno { position: absolute; top: 10px; left: 12px; font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--mut); }
+  #ctl { position: absolute; top: 8px; right: 10px; display: flex; gap: 6px; align-items: center; }
+  #panel { flex: 0 0 auto; background: var(--panel); border-top: 1px solid var(--line); padding: 12px 16px 14px; max-height: 46vh; overflow: auto; }
+  h1 { margin: 0 0 4px; font-size: 18px; }
+  h1 b { color: var(--acc); margin-right: 8px; }
+  p { margin: 0 0 8px; color: #d3dbe6; max-width: 70ch; }
+  #need { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
+  #need span { font-size: 12px; padding: 2px 9px; border-radius: 999px; border: 1px solid var(--line); color: var(--mut); }
+  #nav { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+  button { font: inherit; color: var(--txt); background: rgba(255,255,255,.07); border: 1px solid var(--line); border-radius: 8px; padding: 7px 14px; cursor: pointer; }
+  button:hover { background: rgba(255,255,255,.16); }
+  button.pri { background: var(--acc); border-color: var(--acc); color: #10151e; font-weight: 600; }
+  button:disabled { opacity: .35; cursor: default; }
+  #dots { display: flex; gap: 5px; flex-wrap: wrap; margin-left: auto; }
+  #dots i { width: 22px; height: 22px; border-radius: 50%; border: 1px solid var(--line); font-style: normal; font-size: 11px; display: grid; place-items: center; color: var(--mut); cursor: pointer; }
+  #dots i.on { background: var(--acc); border-color: var(--acc); color: #10151e; font-weight: 700; }
+  input[type=range] { width: 110px; accent-color: var(--acc); }
+  .key { font-size: 12px; color: var(--mut); margin-top: 8px; }
+  .key i { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin: 0 5px 0 12px; vertical-align: -1px; }
+</style>
+</head>
+<body>
+<div id="app">
+  <div id="stage">
+    <canvas id="c"></canvas>
+    <div id="labels"></div>
+    <div id="stepno"></div>
+    <div id="ctl"><span style="font-size:12px;color:var(--mut)">apart</span><input id="fit" type="range" min="0" max="1" step="0.01" value="0"><span style="font-size:12px;color:var(--mut)">fitted</span><button id="play">Replay</button></div>
+  </div>
+  <div id="panel">
+    <h1 id="title"></h1>
+    <p id="text"></p>
+    <div id="need"></div>
+    <div id="nav"><button id="prev">← Back</button><button id="next" class="pri">Next step →</button><div id="dots"></div></div>
+    <div class="key"><i style="background:#c9cfd8;margin-left:0"></i>already built<i style="background:#f5a02a"></i>printed part added now<i style="background:#1abfb3"></i>keys, pins, links<i style="background:#4d8cff"></i>magnets / electronics<i style="background:#e62626"></i>cut line / CG</div>
+  </div>
+</div>
+<script>
+const DATA = /*DATA*/null;
+const cv = document.getElementById('c'), stage = document.getElementById('stage');
+const gl = cv.getContext('webgl2', { antialias: true, alpha: true, premultipliedAlpha: true });
+function sh(type, src) { const s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s);
+  if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(s)); return s; }
+const prog = gl.createProgram();
+gl.attachShader(prog, sh(gl.VERTEX_SHADER, `#version 300 es
+in vec3 p; in vec3 n; uniform mat4 vp; uniform vec3 off; out vec3 vP; out vec3 vN;
+void main(){ vP = p + off; vN = n; gl_Position = vp * vec4(vP, 1.0); }`));
+gl.attachShader(prog, sh(gl.FRAGMENT_SHADER, `#version 300 es
+precision highp float; in vec3 vP; in vec3 vN; uniform vec3 eye; uniform vec3 col; out vec4 o;
+void main(){
+  vec3 N = normalize(vN); vec3 V = normalize(eye - vP); if (dot(N, V) < 0.0) N = -N;
+  vec3 L1 = normalize(vec3(-0.45, -0.5, 0.8)); vec3 L2 = normalize(vec3(0.6, 0.7, 0.25));
+  float d = max(dot(N, L1), 0.0) * 0.72 + max(dot(N, L2), 0.0) * 0.22 + max(dot(N, V), 0.0) * 0.10;
+  vec3 amb = mix(vec3(0.40, 0.42, 0.46), vec3(0.42, 0.44, 0.47), 0.5 + 0.5 * N.z);
+  float s = pow(max(dot(N, normalize(L1 + V)), 0.0), 48.0) * 0.18;
+  o = vec4(col * (amb + d * 0.56) + s + pow(1.0 - max(dot(N, V), 0.0), 3.0) * 0.08, 1.0);
+}`));
+gl.bindAttribLocation(prog, 0, 'p'); gl.bindAttribLocation(prog, 1, 'n');
+gl.linkProgram(prog); gl.useProgram(prog);
+const U = n => gl.getUniformLocation(prog, n);
+const PARTS = {};
+for (const m of DATA.parts) {
+  const pos = new Float32Array(m.pos), idx = new Uint32Array(m.idx), nor = new Float32Array(pos.length);
+  for (let i = 0; i < idx.length; i += 3) {
+    const a = idx[i] * 3, b = idx[i + 1] * 3, c = idx[i + 2] * 3;
+    const ux = pos[b] - pos[a], uy = pos[b + 1] - pos[a + 1], uz = pos[b + 2] - pos[a + 2];
+    const vx = pos[c] - pos[a], vy = pos[c + 1] - pos[a + 1], vz = pos[c + 2] - pos[a + 2];
+    const nx = uy * vz - uz * vy, ny = uz * vx - ux * vz, nz = ux * vy - uy * vx;
+    for (const k of [a, b, c]) { nor[k] += nx; nor[k + 1] += ny; nor[k + 2] += nz; }
+  }
+  const vao = gl.createVertexArray(); gl.bindVertexArray(vao);
+  for (const [loc, arr] of [[0, pos], [1, nor]]) {
+    gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, arr, gl.STATIC_DRAW);
+    gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, 3, gl.FLOAT, false, 0, 0);
+  }
+  gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, idx, gl.STATIC_DRAW);
+  PARTS[m.name] = { vao, count: idx.length, color: m.color, c: m.c, top: m.top };
+}
+const BASE = [0.79, 0.81, 0.85], D = Math.PI / 180;
+const cam = { az: 222, el: 26, dist: 1000, tgt: [175, 0, 8] };
+let step = 0, t = 0, playing = true, hold = 0, dirty = true, VP = null, labelEls = [];
+const norm = v => { const l = Math.hypot(...v); return v.map(x => x / l); };
+const cross = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]];
+const dot = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
+function mul(a, b) { const o = new Float32Array(16);
+  for (let c = 0; c < 4; c++) for (let r = 0; r < 4; r++) { let s = 0; for (let k = 0; k < 4; k++) s += a[k * 4 + r] * b[c * 4 + k]; o[c * 4 + r] = s; }
+  return o; }
+function basis() {
+  const ce = Math.cos(cam.el * D), eye = [cam.tgt[0] + cam.dist * ce * Math.cos(cam.az * D), cam.tgt[1] + cam.dist * ce * Math.sin(cam.az * D), cam.tgt[2] + cam.dist * Math.sin(cam.el * D)];
+  const z = norm([eye[0] - cam.tgt[0], eye[1] - cam.tgt[1], eye[2] - cam.tgt[2]]), x = norm(cross([0, 0, 1], z)), y = cross(z, x);
+  return { eye, x, y, z };
+}
+const ease = u => u * u * (3 - 2 * u);
+function draw() {
+  const w = Math.round(cv.clientWidth * devicePixelRatio), h = Math.round(cv.clientHeight * devicePixelRatio);
+  if (cv.width !== w || cv.height !== h) { cv.width = w; cv.height = h; }
+  gl.viewport(0, 0, w, h); gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
+  gl.enable(gl.DEPTH_TEST); gl.disable(gl.CULL_FACE);
+  const { eye, x, y, z } = basis();
+  const view = new Float32Array([x[0], y[0], z[0], 0, x[1], y[1], z[1], 0, x[2], y[2], z[2], 0, -dot(x, eye), -dot(y, eye), -dot(z, eye), 1]);
+  const f = 1 / Math.tan(15 * D), n = 10, fa = 6000, asp = w / h, fx = asp < 1.5 ? f * asp / 1.5 : f;
+  const proj = new Float32Array([fx / asp, 0, 0, 0, 0, fx, 0, 0, 0, 0, (fa + n) / (n - fa), -1, 0, 0, 2 * fa * n / (n - fa), 0]);
+  VP = mul(proj, view);
+  gl.uniformMatrix4fv(U('vp'), false, VP); gl.uniform3fv(U('eye'), eye);
+  const s = DATA.steps[step], k = 1 - ease(t);
+  const one = (name, col, off) => { const p = PARTS[name]; gl.uniform3fv(U('col'), col); gl.uniform3f(U('off'), off[0], off[1], off[2]);
+    gl.bindVertexArray(p.vao); gl.drawElements(gl.TRIANGLES, p.count, gl.UNSIGNED_INT, 0); };
+  for (const name of s.base) if (!(name in s.new)) one(name, BASE, [0, 0, 0]);
+  for (const name in s.new) { const v = s.new[name]; one(name, PARTS[name].color, [v[0] * k, v[1] * k, v[2] * k]); }
+  // labels
+  const pos = labelEls.map((el, i) => {
+    const [name] = s.labels[i], p = PARTS[name], v = s.new[name] || [0, 0, 0];
+    const q = [p.c[0] + v[0] * k, p.c[1] + v[1] * k, p.top + v[2] * k, 1];
+    const cx = VP[0] * q[0] + VP[4] * q[1] + VP[8] * q[2] + VP[12], cy = VP[1] * q[0] + VP[5] * q[1] + VP[9] * q[2] + VP[13], cw = VP[3] * q[0] + VP[7] * q[1] + VP[11] * q[2] + VP[15];
+    return { el, x: (cx / cw * 0.5 + 0.5) * cv.clientWidth, y: (1 - (cy / cw * 0.5 + 0.5)) * cv.clientHeight, w: el.offsetWidth, lift: 0 };
+  });
+  // keep labels from covering each other: lift the higher one of any overlapping pair, lengthen its leader line
+  const order = pos.slice().sort((a, b) => b.y - a.y);
+  for (let i = 0; i < order.length; i++) for (let j = 0; j < i; j++) {
+    const a = order[i], b = order[j];
+    if (Math.abs(a.x - b.x) < (a.w + b.w) / 2 + 4 && Math.abs((a.y - a.lift) - (b.y - b.lift)) < 26) a.lift = a.y - (b.y - b.lift) + 26;
+  }
+  for (const l of pos) {
+    const x = Math.max(l.w / 2 + 4, Math.min(cv.clientWidth - l.w / 2 - 4, l.x));
+    l.el.style.left = x + 'px'; l.el.style.top = Math.max(46, l.y - l.lift) + 'px';
+    l.el.style.setProperty('--lead', (10 + l.lift) + 'px');
+  }
+}
+function frame() {
+  if (playing) {
+    if (t < 1) { t = Math.min(1, t + 0.012); document.getElementById('fit').value = t; dirty = true; }
+    else if (++hold > 170) { hold = 0; t = 0; }
+  }
+  if (dirty) { draw(); dirty = false; }
+  requestAnimationFrame(frame);
+}
+function go(i) {
+  step = Math.max(0, Math.min(DATA.steps.length - 1, i));
+  const s = DATA.steps[step];
+  cam.az = s.cam[0]; cam.el = s.cam[1]; cam.dist = s.cam[2]; cam.tgt = s.cam[3].slice();
+  t = 0; hold = 0; playing = true;
+  document.getElementById('stepno').textContent = `Step ${step + 1} of ${DATA.steps.length}`;
+  document.getElementById('title').innerHTML = `<b>${step + 1}</b>${s.title}`;
+  document.getElementById('text').textContent = s.text;
+  document.getElementById('need').innerHTML = s.need.map(n => `<span>${n}</span>`).join('');
+  document.getElementById('prev').disabled = step === 0;
+  document.getElementById('next').disabled = step === DATA.steps.length - 1;
+  document.querySelectorAll('#dots i').forEach((d, k) => d.classList.toggle('on', k === step));
+  const L = document.getElementById('labels'); L.innerHTML = '';
+  labelEls = s.labels.map(([name, text]) => { const el = document.createElement('div'); el.className = 'lab' + (name in s.new ? ' new' : ''); el.textContent = text; L.appendChild(el); return el; });
+  history.replaceState(null, '', '#' + (step + 1));
+  dirty = true;
+}
+document.getElementById('dots').innerHTML = DATA.steps.map((s, i) => `<i title="${s.title}">${i + 1}</i>`).join('');
+document.querySelectorAll('#dots i').forEach((d, i) => d.onclick = () => go(i));
+document.getElementById('prev').onclick = () => go(step - 1);
+document.getElementById('next').onclick = () => go(step + 1);
+document.getElementById('play').onclick = () => { t = 0; hold = 0; playing = true; };
+document.getElementById('fit').oninput = e => { playing = false; t = +e.target.value; dirty = true; };
+addEventListener('keydown', e => { if (e.key === 'ArrowRight') go(step + 1); if (e.key === 'ArrowLeft') go(step - 1); });
+const pts = new Map(); let pinch = 0;
+cv.addEventListener('pointerdown', e => { cv.setPointerCapture(e.pointerId); pts.set(e.pointerId, [e.clientX, e.clientY]); });
+cv.addEventListener('pointerup', e => { pts.delete(e.pointerId); pinch = 0; });
+cv.addEventListener('pointercancel', e => { pts.delete(e.pointerId); pinch = 0; });
+cv.addEventListener('pointermove', e => {
+  if (!pts.has(e.pointerId)) return;
+  const p = pts.get(e.pointerId), dx = e.clientX - p[0], dy = e.clientY - p[1];
+  pts.set(e.pointerId, [e.clientX, e.clientY]);
+  if (pts.size === 2) { const [a, b] = [...pts.values()], d = Math.hypot(a[0] - b[0], a[1] - b[1]); if (pinch) cam.dist = Math.min(2500, Math.max(80, cam.dist * pinch / d)); pinch = d; }
+  else if (e.shiftKey || e.buttons === 2) { const { x, y } = basis(), k = cam.dist / cv.clientHeight * 0.55; for (let i = 0; i < 3; i++) cam.tgt[i] += (-dx * x[i] + dy * y[i]) * k; }
+  else { cam.az -= dx * 0.4; cam.el = Math.max(-89.5, Math.min(89.5, cam.el + dy * 0.4)); }
+  dirty = true;
+});
+cv.addEventListener('wheel', e => { e.preventDefault(); cam.dist = Math.min(2500, Math.max(80, cam.dist * Math.exp(e.deltaY * 0.0012))); dirty = true; }, { passive: false });
+cv.addEventListener('contextmenu', e => e.preventDefault());
+addEventListener('resize', () => dirty = true);
+window.__shot = (i, tt) => { go(i); playing = false; t = tt; document.getElementById('fit').value = tt; draw(); };
+go(Math.max(1, +location.hash.slice(1) || 1) - 1);
+const Q = new URLSearchParams(location.search);
+if (Q.has('shot')) {                                   // clean picture of one step: build.html?shot=1&step=6&t=0.4
+  document.getElementById('panel').style.display = 'none'; document.getElementById('ctl').style.display = 'none';
+  go(+Q.get('step') - 1); playing = false; t = Q.has('t') ? +Q.get('t') : 0.4;
+}
+frame();
+</script>
+</body>
+</html>

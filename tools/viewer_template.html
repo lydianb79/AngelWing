@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AngelWing 600 – concept variants</title>
+<style>
+  :root { --acc: #f5a02a; }
+  html, body { margin: 0; height: 100%; overflow: hidden; font: 13px/1.45 -apple-system, "Segoe UI", Helvetica, Arial, sans-serif; color: #e8edf4; }
+  body { background: radial-gradient(ellipse at 50% 35%, #33435a 0%, #1a2230 60%, #10151e 100%); }
+  canvas { position: fixed; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; cursor: grab; }
+  canvas:active { cursor: grabbing; }
+  .panel { position: fixed; background: rgba(14, 19, 28, .74); border: 1px solid rgba(255, 255, 255, .10); border-radius: 10px; padding: 12px 14px; backdrop-filter: blur(6px); box-sizing: border-box; }
+  #info { top: 12px; left: 12px; width: 262px; max-height: calc(100vh - 130px); overflow: auto; }
+  #info h1 { margin: 0; font-size: 18px; letter-spacing: .03em; }
+  #info h1 span { color: var(--acc); }
+  #info .tag { margin: 0 0 8px; color: #b9c6d6; }
+  #info h2 { margin: 10px 0 2px; font-size: 11px; text-transform: uppercase; letter-spacing: .08em; color: var(--acc); }
+  #info p { margin: 0; color: #c9d3df; font-size: 12px; }
+  table { border-collapse: collapse; width: 100%; }
+  td { padding: 1px 0; } td:last-child { text-align: right; font-variant-numeric: tabular-nums; color: #fff; white-space: nowrap; }
+  td:first-child { color: #9fb0c4; padding-right: 10px; }
+  .cg td { color: #ff6b6b !important; font-weight: 600; }
+  .dots i { display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-left: 3px; background: rgba(255, 255, 255, .16); }
+  .dots i.f { background: var(--acc); }
+  #legend { top: 12px; right: 12px; display: none; font-size: 12px; }
+  #legend div { display: flex; align-items: center; gap: 8px; }
+  #legend i { width: 11px; height: 11px; border-radius: 3px; display: inline-block; flex: none; }
+  #bars { position: fixed; bottom: 12px; left: 50%; transform: translateX(-50%); display: flex; flex-direction: column; gap: 6px; align-items: center; width: max-content; max-width: calc(100vw - 24px); }
+  #bars .panel { position: static; display: flex; gap: 6px; padding: 6px; flex-wrap: wrap; justify-content: center; }
+  button { font: inherit; color: #e8edf4; background: rgba(255, 255, 255, .07); border: 1px solid rgba(255, 255, 255, .14); border-radius: 7px; padding: 5px 10px; cursor: pointer; }
+  button:hover { background: rgba(255, 255, 255, .16); }
+  button.on { background: var(--acc); border-color: var(--acc); color: #10151e; font-weight: 600; }
+  #variants button { padding: 7px 13px; font-size: 14px; }
+  #variants button b { opacity: .6; margin-right: 5px; font-weight: 600; }
+  summary { cursor: pointer; color: #9fb0c4; font-size: 12px; margin-bottom: 6px; }
+  @media (max-width: 699px) {
+    #info { width: auto; right: 12px; max-height: calc(100vh - 150px); padding: 9px 12px; }
+    #info .tag { margin-bottom: 4px; }
+    #legend { top: auto; bottom: 150px; right: 12px; }
+  }
+</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+<div id="info" class="panel"></div>
+<div id="legend" class="panel"></div>
+<div id="bars">
+  <div id="variants" class="panel"></div>
+  <div class="panel">
+    <button data-v="iso">Iso</button><button data-v="top">Top</button><button data-v="front">Front</button>
+    <button data-v="side">Side</button><button data-v="rear">Rear</button><button data-v="under">Underside</button>
+    <button id="xray">X-ray internals</button><button id="spin" class="on">Auto-rotate</button>
+  </div>
+</div>
+<script>
+const DATA = /*DATA*/null;
+const cv = document.getElementById('c');
+const gl = cv.getContext('webgl2', { antialias: true, alpha: true, premultipliedAlpha: true });
+function sh(type, src) { const s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s);
+  if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(s)); return s; }
+const prog = gl.createProgram();
+gl.attachShader(prog, sh(gl.VERTEX_SHADER, `#version 300 es
+in vec3 p; in vec3 n; uniform mat4 vp; out vec3 vP; out vec3 vN;
+void main(){ vP = p; vN = n; gl_Position = vp * vec4(p, 1.0); }`));
+gl.attachShader(prog, sh(gl.FRAGMENT_SHADER, `#version 300 es
+precision highp float; in vec3 vP; in vec3 vN; uniform vec3 eye; uniform vec3 col; uniform float alpha; out vec4 o;
+void main(){
+  vec3 N = normalize(vN); vec3 V = normalize(eye - vP); if (dot(N, V) < 0.0) N = -N;
+  vec3 L1 = normalize(vec3(-0.45, -0.5, 0.8)); vec3 L2 = normalize(vec3(0.6, 0.7, 0.25));
+  float d = max(dot(N, L1), 0.0) * 0.72 + max(dot(N, L2), 0.0) * 0.22 + max(dot(N, V), 0.0) * 0.10;
+  vec3 amb = mix(vec3(0.22, 0.24, 0.30), vec3(0.42, 0.44, 0.47), 0.5 + 0.5 * N.z);
+  float s = pow(max(dot(N, normalize(L1 + V)), 0.0), 48.0) * 0.22;
+  float rim = pow(1.0 - max(dot(N, V), 0.0), 3.0) * 0.10;
+  vec3 c = col * (amb + d * 0.56) + s + rim;
+  o = vec4(c * alpha, alpha);
+}`));
+gl.bindAttribLocation(prog, 0, 'p'); gl.bindAttribLocation(prog, 1, 'n');
+gl.linkProgram(prog); gl.useProgram(prog);
+const U = n => gl.getUniformLocation(prog, n);
+
+function upload(m) {
+  const pos = new Float32Array(m.pos), idx = new Uint32Array(m.idx), nor = new Float32Array(pos.length);
+  for (let i = 0; i < idx.length; i += 3) {
+    const a = idx[i] * 3, b = idx[i + 1] * 3, c = idx[i + 2] * 3;
+    const ux = pos[b] - pos[a], uy = pos[b + 1] - pos[a + 1], uz = pos[b + 2] - pos[a + 2];
+    const vx = pos[c] - pos[a], vy = pos[c + 1] - pos[a + 1], vz = pos[c + 2] - pos[a + 2];
+    const nx = uy * vz - uz * vy, ny = uz * vx - ux * vz, nz = ux * vy - uy * vx;
+    for (const k of [a, b, c]) { nor[k] += nx; nor[k + 1] += ny; nor[k + 2] += nz; }
+  }
+  const vao = gl.createVertexArray(); gl.bindVertexArray(vao);
+  for (const [loc, arr] of [[0, pos], [1, nor]]) {
+    gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, arr, gl.STATIC_DRAW);
+    gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, 3, gl.FLOAT, false, 0, 0);
+  }
+  gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, idx, gl.STATIC_DRAW);
+  return { group: m.group, color: m.color, alpha: m.alpha, vao, count: idx.length };
+}
+const V = DATA.variants.map(v => ({ ...v, gpu: v.meshes.map(upload) }));
+let cur = 0, meshes = V[0].gpu;
+const narrow = () => innerWidth < 700;
+let detailsOpen = !narrow();
+const rgb = c => `rgb(${c.map(x => Math.round(x * 255)).join(',')})`;
+function select(i) {
+  cur = i; const v = V[i]; meshes = v.gpu;
+  document.documentElement.style.setProperty('--acc', rgb(v.accent));
+  document.getElementById('info').innerHTML =
+    `<h1>AngelWing · <span>${v.name}</span></h1><p class="tag">Concept ${i + 1} of ${V.length} – ${v.tagline}</p>` +
+    `<details ${detailsOpen ? 'open' : ''}><summary>Specs, character &amp; assembly</summary><table>${v.specs.map(r => `<tr><td>${r[0]}</td><td>${r[1]}</td></tr>`).join('')}` +
+    `<tr class="cg"><td>● CG from nose</td><td>${v.cg}</td></tr></table>` +
+    `<h2>Character (my estimate)</h2><table>${Object.entries(v.ratings).map(([k, n]) =>
+      `<tr><td>${k}</td><td class="dots">${[1, 2, 3, 4, 5].map(j => `<i class="${j <= n ? 'f' : ''}"></i>`).join('')}</td></tr>`).join('')}</table>` +
+    `<p style="margin-top:6px">${v.character}</p><h2>Assembly idea</h2><p>${v.assembly}</p></details>`;
+  document.querySelector('#info details').ontoggle = e => { detailsOpen = e.target.open; dirty = true; };
+  document.getElementById('legend').innerHTML = v.meshes.filter(m => m.group === 'int').map(m =>
+    `<div><i style="background:${rgb(m.color)}"></i>${m.name}</div>`).join('');
+  document.querySelectorAll('#variants button').forEach((b, k) => b.classList.toggle('on', k === i));
+  history.replaceState(null, '', '#' + (i + 1));
+  dirty = true;
+}
+document.getElementById('variants').innerHTML = V.map((v, i) => `<button><b>${i + 1}</b>${v.name}</button>`).join('');
+document.querySelectorAll('#variants button').forEach((b, i) => b.onclick = () => select(i));
+addEventListener('keydown', e => { const n = +e.key; if (n >= 1 && n <= V.length) select(n - 1); });
+
+// ---- camera
+const D = Math.PI / 180, TGT = [170, 0, 10];
+const VIEWS = { iso: [222, 24, 1060], top: [0, 89.5, 1200], front: [180, 3, 900], side: [270, 2, 900], rear: [38, 22, 1060], under: [215, -32, 1060] };
+const cam = { az: 222, el: 24, dist: 1060, tgt: TGT.slice() };
+let goal = null, spin = true, xray = false, dirty = true;
+const norm = v => { const l = Math.hypot(...v); return v.map(x => x / l); };
+const cross = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]];
+const dot = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
+function mul(a, b) { const o = new Float32Array(16);
+  for (let c = 0; c < 4; c++) for (let r = 0; r < 4; r++) { let s = 0; for (let k = 0; k < 4; k++) s += a[k * 4 + r] * b[c * 4 + k]; o[c * 4 + r] = s; }
+  return o; }
+function basis() {
+  const ce = Math.cos(cam.el * D), eye = [cam.tgt[0] + cam.dist * ce * Math.cos(cam.az * D), cam.tgt[1] + cam.dist * ce * Math.sin(cam.az * D), cam.tgt[2] + cam.dist * Math.sin(cam.el * D)];
+  const z = norm([eye[0] - cam.tgt[0], eye[1] - cam.tgt[1], eye[2] - cam.tgt[2]]), x = norm(cross([0, 0, 1], z)), y = cross(z, x);
+  return { eye, x, y, z };
+}
+function draw() {
+  const w = Math.round(cv.clientWidth * devicePixelRatio), h = Math.round(cv.clientHeight * devicePixelRatio);
+  if (cv.width !== w || cv.height !== h) { cv.width = w; cv.height = h; }
+  gl.viewport(0, 0, w, h); gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
+  gl.enable(gl.DEPTH_TEST); gl.disable(gl.CULL_FACE);
+  let vw = w, vh = h;
+  if (narrow()) {   // draw the model in the free band between the info panel and the button bars
+    const top = Math.min(document.getElementById('info').getBoundingClientRect().bottom, cv.clientHeight * 0.4);
+    const bot = document.getElementById('bars').getBoundingClientRect().top;
+    vh = Math.max(50, Math.round((bot - top) * devicePixelRatio));
+    gl.viewport(0, Math.round((cv.clientHeight - bot) * devicePixelRatio), w, vh);
+  }
+  const { eye, x, y, z } = basis();
+  const view = new Float32Array([x[0], y[0], z[0], 0, x[1], y[1], z[1], 0, x[2], y[2], z[2], 0, -dot(x, eye), -dot(y, eye), -dot(z, eye), 1]);
+  const f = 1 / Math.tan(15 * D), n = 20, fa = 6000, asp = vw / vh;
+  const fx = asp < 1.5 ? f * asp / 1.5 : f;
+  const proj = new Float32Array([fx / asp, 0, 0, 0, 0, fx, 0, 0, 0, 0, (fa + n) / (n - fa), -1, 0, 0, 2 * fa * n / (n - fa), 0]);
+  gl.uniformMatrix4fv(U('vp'), false, mul(proj, view)); gl.uniform3fv(U('eye'), eye);
+  const pass = (grp, alpha, blend) => {
+    if (blend) { gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA); gl.depthMask(false); }
+    else { gl.disable(gl.BLEND); gl.depthMask(true); }
+    for (const m of meshes) if (m.group === grp) {
+      gl.uniform3fv(U('col'), m.color); gl.uniform1f(U('alpha'), alpha ?? m.alpha);
+      gl.bindVertexArray(m.vao); gl.drawElements(gl.TRIANGLES, m.count, gl.UNSIGNED_INT, 0);
+    }
+  };
+  pass('ext', 1, false);
+  if (xray) { pass('int', 1, false); pass('skin', 0.2, true); } else pass('skin', 1, false);
+  pass('prop', null, true);
+  gl.depthMask(true);
+}
+function frame() {
+  if (goal) {
+    const da = ((goal[0] - cam.az + 540) % 360) - 180;
+    cam.az += da * 0.14; cam.el += (goal[1] - cam.el) * 0.14; cam.dist += (goal[2] - cam.dist) * 0.14;
+    if (Math.abs(da) < 0.05 && Math.abs(goal[1] - cam.el) < 0.05) goal = null;
+    dirty = true;
+  } else if (spin) { cam.az += 0.12; dirty = true; }
+  if (dirty) { draw(); dirty = false; }
+  requestAnimationFrame(frame);
+}
+// ---- interaction
+const pts = new Map(); let pinch = 0;
+const stopSpin = () => { spin = false; document.getElementById('spin').classList.remove('on'); };
+cv.addEventListener('pointerdown', e => { cv.setPointerCapture(e.pointerId); pts.set(e.pointerId, [e.clientX, e.clientY]); goal = null; stopSpin(); });
+cv.addEventListener('pointerup', e => { pts.delete(e.pointerId); pinch = 0; });
+cv.addEventListener('pointercancel', e => { pts.delete(e.pointerId); pinch = 0; });
+cv.addEventListener('pointermove', e => {
+  if (!pts.has(e.pointerId)) return;
+  const p = pts.get(e.pointerId), dx = e.clientX - p[0], dy = e.clientY - p[1];
+  pts.set(e.pointerId, [e.clientX, e.clientY]);
+  if (pts.size === 2) {
+    const [a, b] = [...pts.values()], d = Math.hypot(a[0] - b[0], a[1] - b[1]);
+    if (pinch) cam.dist = Math.min(2500, Math.max(200, cam.dist * pinch / d)); pinch = d;
+  } else if (e.shiftKey || e.buttons === 2) {
+    const { x, y } = basis(), k = cam.dist / cv.clientHeight * 0.55;
+    for (let i = 0; i < 3; i++) cam.tgt[i] += (-dx * x[i] + dy * y[i]) * k;
+  } else { cam.az -= dx * 0.4; cam.el = Math.max(-89.5, Math.min(89.5, cam.el + dy * 0.4)); }
+  dirty = true;
+});
+cv.addEventListener('wheel', e => { e.preventDefault(); cam.dist = Math.min(2500, Math.max(200, cam.dist * Math.exp(e.deltaY * 0.0012))); dirty = true; }, { passive: false });
+cv.addEventListener('contextmenu', e => e.preventDefault());
+addEventListener('resize', () => dirty = true);
+document.querySelectorAll('button[data-v]').forEach(b => b.onclick = () => { goal = VIEWS[b.dataset.v].slice(); cam.tgt = TGT.slice(); stopSpin(); });
+document.getElementById('xray').onclick = e => { xray = !xray; e.target.classList.toggle('on', xray); document.getElementById('legend').style.display = xray ? 'block' : 'none'; dirty = true; };
+document.getElementById('spin').onclick = e => { spin = !spin; e.target.classList.toggle('on', spin); };
+select(Math.min(V.length, Math.max(1, +location.hash.slice(1) || 1)) - 1);
+frame();
+</script>
+</body>
+</html>
