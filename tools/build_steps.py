@@ -109,9 +109,12 @@ def extras(layout):
         hl = M("hinge_line_" + tag, RED)
         hl.cyl([p0[i] + (0, 0, 0.6)[i] for i in range(3)], [p1[i] + (0, 0, 0.6)[i] for i in range(3)], 0.9, n=8)
         a1 = G.ELEVON[1]
-        hl.cyl((p1[0], p1[1], p1[2] + 0.6), (G.te(a1), sg * a1, G.surf(a1, G.te(a1) - 1, 1) + 0.6), 0.9, n=8)
-        a0 = G.ELEVON[0]                                  # inner end: cross cut 1.5 mm out from the body
-        hl.cyl((p0[0], p0[1], p0[2] + 0.6), (G.te(a0), sg * a0, G.surf(a0, G.te(a0) - 1, 1) + 0.6), 0.9, n=8)
+        a0 = G.ELEVON[0]
+        for ae in (a0, a1):                               # both elevon ends: two cuts, END_GAP apart, strip removed
+            for dy in (-P.END_GAP / 2, P.END_GAP / 2):
+                y = ae + dy
+                xh = G.hinge_x(y)
+                hl.cyl((xh, sg * y, G.surf(y, xh, 1) + 0.6), (G.te(y), sg * y, G.surf(y, G.te(y) - 1, 1) + 0.6), 0.5, n=8)
         out.append(hl)
         lk = M("hinge_links_" + tag, TEAL)
         for s0 in P.HINGE_S:
@@ -200,7 +203,7 @@ STEPS = [
          cam=(255, 38, 800, (270, 175, 5)),
          labels=[("03_wing_inner_R", "Inner wing"), ("04_wing_outer_R", "Outer wing"), ("keys_split_R", "3 keys"), ("05_winglet_R", "Winglet"), ("keys_winglet_R", "2 keys")]),
     dict(title="Cut the elevon free and hinge it",
-         text="Cut through the top skin along the red line with a sharp knife: along the hinge (the groove underneath guides the blade), and across at both ends to the notches in the trailing edge. Sand a 1 mm gap. Glue six TPU links into the elevon slots, then into the wing. Horn: push the knife through the floor of the horn slot, push the horn stem through from the top, slide the backplate on from below, glue both and trim the stem flush.",
+         text="Cut through the top skin along the red line with a sharp knife: along the hinge (the groove underneath guides the blade). At both ends make two cuts along the edges of the 1.5 mm notch in the trailing edge and remove the strip. Sand a 1 mm gap along the hinge. Glue six TPU links into the elevon slots, then into the wing. Horn: push the knife through the floor of the horn slot, push the horn stem through from the top, slide the backplate on from below, glue both and trim the stem flush.",
          need=["Sharp knife", "6 TPU hinge links per wing", "Control horn + backplate", "CA glue"],
          base=["03_wing_inner_R", "04_wing_outer_R", "05_winglet_R"],
          new={"hinge_line_R": (0, 0, 0), "hinge_links_R": (0, 0, 28), "11_horn_R": (0, 0, 40), "11_horn_backplate_x2": (0, 0, -30)},

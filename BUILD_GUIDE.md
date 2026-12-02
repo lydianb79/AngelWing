@@ -185,9 +185,12 @@ Dry-fit every step before gluing.
    the wing by its top skin at this point, so everything lines up by itself.
 2. **Winglet.** Two flat keys, glue the joint face.
 3. **Cut the elevon free.** On the top surface, cut through the skin along the hinge line with a
-   sharp knife – the V-groove underneath guides the blade. At both ends, cut across the chord from the
-   end of the groove to the small notch in the trailing edge; the inner notch is 1.5 mm from the root,
-   so the elevon stays clear of the body. Sand the two top edges until there is a gap of about 1 mm.
+   sharp knife – the V-groove underneath guides the blade. At each end of the elevon there is a 1.5 mm
+   wide notch in the trailing edge: make two cuts across the chord, one along each edge of the notch,
+   from the hinge to the trailing edge and through both skins, and remove the 1.5 mm strip. The hinge
+   is swept, so the end faces move sideways as the elevon deflects; this gap keeps them from rubbing
+   up to about ±30°. Sand the two top edges along the hinge until there is a gap of about 1 mm.
+   Check that the elevon swings freely to ±20° before fitting the hinge links.
 4. **Hinge.** Glue six TPU links into the slots in the elevon (three per panel, directly under the top
    skin), then into the matching slots in the wing. The bevel under the hinge gives the down-travel.
    A strip of tape along the top works instead of, or as well as, the links.

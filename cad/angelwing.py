@@ -442,8 +442,8 @@ def build_wing():
     apex = p0 + w * 0.6                               # the skin bulges up to 0.43 mm above the straight hinge line
     wedge = halfspace(apex, h, nv, span).cut(halfspace(apex, h, nt, span))
     cut.append(wedge.intersect(under).intersect(box(-50, 500, Y_W - 3, a1, -80, 80)))
-    for ae in (a0, a1):                                # cut guide notches in the trailing edge, both elevon ends
-        cut.append(box(G.te(ae) - 1.5, G.te(ae) + 6, ae - 0.4, ae + 0.4, -80, 80))
+    for ae in (a0, a1):                                # END_GAP wide notches in the trailing edge: cut both edges, remove the strip
+        cut.append(box(G.te(ae) - 1.5, G.te(ae) + 6, ae - END_GAP / 2, ae + END_GAP / 2, -80, 80))
     link_top, link_bot = sunk(TOP_SKIN - 0.05), sunk(TOP_SKIN + HINGE_LINK["t"] + 0.3)
     for s0 in HINGE_S:
         s1 = s0 + 7 + HINGE_LINK["w"] + 0.6

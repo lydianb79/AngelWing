@@ -43,3 +43,4 @@ SERVO_LID = dict(drop=1.2, gap=0.2, edge=0.2, arm_y=23.5, arm_x=8.0, slot=(18.0,
 # flush PLA lid over each servo pocket: the pocket is 'drop' deeper than the servo needs, the lid's top is the wing
 # skin, its bottom is flat. The servo arm comes up through a slot of slot[0] (chordwise swing) x slot[1] mm,
 # centred arm_x behind and arm_y outboard of the pocket corner.
+END_GAP = 1.5                                   # strip removed at both elevon ends (swept hinge: the end faces move sideways)
