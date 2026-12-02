@@ -27,7 +27,7 @@ MACHINE = "Bambu Lab A1 0.4 nozzle"
 
 SLOW = {"outer_wall_speed": "40", "inner_wall_speed": "60", "sparse_infill_speed": "80", "default_acceleration": "3000",
         "outer_wall_acceleration": "2000", "travel_speed": "250"}
-HARD = {"wall_loops": "4", "sparse_infill_density": "60%", "sparse_infill_pattern": "gyroid"}
+HARD = {"wall_loops": "3", "sparse_infill_density": "35%", "sparse_infill_pattern": "gyroid"}
 # key = file name;  plates = [(plate name, [(stl, copies, per-object settings, object name)])]
 PROJECTS = {
     "1_Wings_LW-PLA_spiral-vase": dict(
@@ -44,21 +44,21 @@ PROJECTS = {
                 ("Winglet RIGHT", [("LW-PLA-VASE/05_winglet_R", 1, {}, "Winglet right")]),
                 ("Winglet LEFT", [("LW-PLA-VASE/05_winglet_L", 1, {}, "Winglet left")])]),
     "2_Body_LW-PLA_normal": dict(
-        title="AngelWing Seraph 600 - 2 Body (LW-PLA, normal mode: 1 wall + 4 % infill)",
+        title="AngelWing Seraph 600 - 2 Body (LW-PLA, normal mode: 1 wall + 3 % infill)",
         process="0.24mm Draft @BBL A1", filament="Bambu PLA Aero @BBL A1",
-        settings=dict({"wall_loops": "1", "top_shell_layers": "2", "bottom_shell_layers": "2", "sparse_infill_density": "4%",
+        settings=dict({"wall_loops": "1", "top_shell_layers": "2", "bottom_shell_layers": "2", "sparse_infill_density": "3%",
                        "sparse_infill_pattern": "gyroid", "brim_type": "outer_only", "brim_width": "8", "enable_support": "0",
                        "reduce_crossing_wall": "1", "seam_position": "back"}, **SLOW),
         plates=[("Centre body FRONT", [("LW-PLA/02a_centre_front", 1, {}, "Centre body front")]),
                 ("Centre body REAR", [("LW-PLA/02b_centre_rear", 1, {}, "Centre body rear")]),
-                ("Hatch", [("LW-PLA/06_hatch", 1, {"wall_loops": "4"}, "Hatch")])]),
+                ("Hatch", [("LW-PLA/06_hatch", 1, {"wall_loops": "2"}, "Hatch")])]),
     "3_Hard-parts_PLA": dict(
         title="AngelWing Seraph 600 - 3 Hard parts (PLA)",
         process="0.20mm Standard @BBL A1", filament="Bambu PLA Basic @BBL A1",
         settings={"wall_loops": "3", "top_shell_layers": "4", "bottom_shell_layers": "4", "sparse_infill_density": "100%",
                   "sparse_infill_pattern": "zig-zag", "enable_support": "0", "brim_type": "auto_brim"},
-        plates=[("Nose (20 % infill)", [("PLA/01_nose", 1, {"wall_loops": "2", "top_shell_layers": "3", "bottom_shell_layers": "3",
-                                                             "sparse_infill_density": "20%", "sparse_infill_pattern": "gyroid"}, "Nose")]),
+        plates=[("Nose (25 % infill = nose weight)", [("PLA/01_nose", 1, {"wall_loops": "2", "top_shell_layers": "3", "bottom_shell_layers": "3",
+                                                             "sparse_infill_density": "25%", "sparse_infill_pattern": "gyroid"}, "Nose")]),
                 ("Root adaptors + small parts",
                  [("PLA/13_body_adaptor_R", 1, {}, "Body adaptor right"), ("PLA/13_body_adaptor_L", 1, {}, "Body adaptor left"),
                   ("PLA/14_wing_adaptor_R", 1, {}, "Wing adaptor right"), ("PLA/14_wing_adaptor_L", 1, {}, "Wing adaptor left"),
@@ -210,19 +210,21 @@ def gcode_report(g):
 
 def spiral_report(g):
     """vase projects: count layers above the base whose extrusion is interrupted by a travel move."""
-    layers, cur, on = [], None, False
+    layers, cur, on, pos = [], None, False, (None, None)
     for line in g.splitlines():
         if line.startswith("; CHANGE_LAYER"):
             cur = [0, 0]
             layers.append(cur)
             on = False
         elif cur is not None and line.startswith("G1"):
-            xy = bool(re.search(r"[XY]-?\d", line))
+            mx, my = re.search(r"X(-?[\d.]+)", line), re.search(r"Y(-?[\d.]+)", line)
+            new = (float(mx.group(1)) if mx else pos[0], float(my.group(1)) if my else pos[1])
+            moved, pos = (mx or my) and new != pos, new
             m = re.search(r"E(-?[\d.]+)", line)
-            if m and float(m.group(1)) > 0 and xy:
+            if m and float(m.group(1)) > 0 and moved:
                 cur[0] += 1
                 on = True
-            elif xy and on:
+            elif moved and on:                     # a real travel (zero-length moves at fan changes do not count)
                 cur[1] += 1
                 on = False
     body = layers[4:-1]

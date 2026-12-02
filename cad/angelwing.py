@@ -485,12 +485,43 @@ def build_adaptors():
         z = root_z(x)
         body = body.cut(cyl((x, yr - 1, z), (x, yr + t + 1, z), 2.15))
         wing = wing.cut(cyl((x, yr + t - 0.1, z), (x, yr + 2 * t + 1.6, z), 2.08))
-    body = body.cut(spar).cut(chan).clean()
-    wing = wing.cut(spar).cut(chan).clean()
+    body = cut_all(body.cut(spar).cut(chan), adaptor_holes(G.te(yr) - 8.0)).clean()
+    wing = cut_all(wing.cut(spar).cut(chan), adaptor_holes(p0.x - 0.8 - ADAPTOR_RIM - 1.0)).clean()
     x = ROOT_PEGS_X[0]
     pin = cyl((x, yr + t - 4.4, root_z(x)), (x, yr + 2 * t + 1.5, root_z(x)), 1.95).fuse(
         Solid.makeCone(1.95, 1.2, 1.2, Vector(x, yr + t - 4.4, root_z(x)), Vector(0, -1, 0))).clean()
     return body, wing, pin
+
+
+def adaptor_holes(x_end):
+    """lightening holes through the root adaptors: the root section inset by ADAPTOR_RIM, with a web left
+    around every pin, magnet, the spar and the wire channel, and long gaps split by 2.5 mm webs."""
+    y, rim = G.Y_ROOT + ADAPTOR_T, ADAPTOR_RIM
+    a, b = SERVO_P0, BAY_P1
+    x_chan = b[0] + (a[0] - b[0]) * (y - b[1]) / (a[1] - b[1])
+    keep = sorted([(x, r + rim) for x, r in ROOT_BOSSES] + [(SPAR["x"], (SPAR["d"] + FIT) / 2 + rim), (x_chan, 5.5 + rim)])
+    edges, x = [], G.le(y) + 6.0
+    for xc, half in keep:
+        if xc - half > x:
+            edges.append((x, xc - half))
+        x = max(x, xc + half)
+    edges.append((x, x_end))
+    holes = []
+    for x0, x1 in edges:
+        n = max(1, round((x1 - x0) / 26.0))
+        step = (x1 - x0 + 2.5) / n
+        for k in range(n):
+            a0, a1 = x0 + k * step, x0 + k * step + step - 2.5
+            if a1 - a0 < 4.0:
+                continue
+            xs = [a0 + (a1 - a0) * i / 8 for i in range(9)]
+            top = [G.surf(y, xx, 1) - rim for xx in xs]
+            bot = [G.surf(y, xx, -1) + rim for xx in xs]
+            if min(t - u for t, u in zip(top, bot)) < 2.5:
+                continue
+            pts = list(zip(xs, top)) + list(zip(reversed(xs), reversed(bot)))
+            holes.append(cq.Workplane("XZ").polyline(pts).close().extrude(12, both=True).val().translate(Vector(0, y, 0)))
+    return holes
 
 
 # ---------------------------------------------------------------- PLA / TPU hardware
@@ -517,12 +548,13 @@ def build_fc_plate():
     p = p.cut(box(cx - 8, cx + 8, -8, 8, -60, 60))
     for sx in (-1, 1):
         for sy in (-1, 1):
-            c = (cx + sx * M2_PATTERN / 2, sy * M2_PATTERN / 2)
-            p = p.fuse(cyl((c[0], c[1], z0), (c[0], c[1], z0 + 5.0), 2.6))
+            c = (cx + sx * sum(FC_PATTERNS) / 4, sy * sum(FC_PATTERNS) / 4)
+            p = p.fuse(cyl((c[0], c[1], z0), (c[0], c[1], z0 + 5.0), 2.8))
     for sx in (-1, 1):
         for sy in (-1, 1):
-            c = (cx + sx * M2_PATTERN / 2, sy * M2_PATTERN / 2)
-            p = p.cut(cyl((c[0], c[1], z0 - 1), (c[0], c[1], z0 + 6), 0.85))
+            for pat in FC_PATTERNS:                    # short slot: 25.5 mm (Wing Mini) to 26 mm (BetaFPV AIO)
+                c = (cx + sx * pat / 2, sy * pat / 2)
+                p = p.cut(cyl((c[0], c[1], z0 - 1), (c[0], c[1], z0 + 6), 0.85))
     return p.clean()
 
 

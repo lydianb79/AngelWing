@@ -21,7 +21,7 @@ PLA = 1.24
 HARDWARE = [
     ("O4 Lite camera", 3.1, 7),
     ("O4 Lite air unit + antenna", 6.0, P.O4["x0"] + 15),
-    ("Flight controller + ESC + receiver", 27.5, P.FC["x0"] + 18),
+    ("BetaFPV F405 AIO + receiver + wiring", 12.5, P.FC["x0"] + 18),
     ("2 servos ES9051 + extension leads", 13.0, 185),
     ("CF spar tube 5x3x400", 7.8, P.SPAR["x"]),
     ("14 more joint keys, 3 root pins, 11 hinge links", 5.5, 240),
@@ -35,9 +35,9 @@ BATTERY_G = 68.0
 
 
 # filament weights reported by Bambu Studio for the sliced projects (A1, Bambu PLA Aero / PLA Basic), grams per part
-SLICED = {"01_nose": 30.2, "02a_centre_front": 27.4, "02b_centre_rear": 18.0, "03_wing_inner": 17.6, "04_wing_outer": 12.8,
-          "05_winglet": 2.8, "06_hatch": 9.4, "16_belly_skid": 6.0}
-SMALL_PLA_FACTOR = 1.2      # the sliced plate of small PLA parts came out 20 % above the simple model
+SLICED = {"01_nose": 32.4, "02a_centre_front": 24.3, "02b_centre_rear": 16.6, "03_wing_inner": 16.4, "04_wing_outer": 12.3,
+          "05_winglet": 2.85, "06_hatch": 9.4, "16_belly_skid": 3.7}
+SMALL_PLA_FACTOR = 1.202      # calibrated so the small PLA parts add up to the sliced plate (28.9 g)
 
 
 def part_mass(r):

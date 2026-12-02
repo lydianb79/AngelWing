@@ -14,10 +14,10 @@ and a 1404 motor. Designed for the Bambu Lab A1 in LW-PLA and PLA.
 | Wingspan | 600 mm |
 | Length | 308 mm |
 | Wing area | 10.5 dm² |
-| Estimated flying weight | ≈ 360 g |
-| Estimated wing loading | ≈ 34 g/dm² |
+| Estimated flying weight | ≈ 326 g |
+| Estimated wing loading | ≈ 31 g/dm² |
 | Centre of gravity | 161 mm behind the nose face (two bumps on the underside) |
-| Print time | ≈ 17 h on a Bambu Lab A1 |
+| Print time | ≈ 16 h on a Bambu Lab A1 |
 
 ## What is special about it
 
@@ -45,7 +45,7 @@ with a 0.4 mm nozzle.
 | Project | Content | Mode |
 |---|---|---|
 | `AngelWing_1_Wings_LW-PLA_spiral-vase.3mf` | Inner wings, outer wings, winglets (6 plates) | LW-PLA, spiral vase |
-| `AngelWing_2_Body_LW-PLA_normal.3mf` | Centre body front and rear, hatch (3 plates) | LW-PLA, 1 wall + 4 % infill |
+| `AngelWing_2_Body_LW-PLA_normal.3mf` | Centre body front and rear, hatch (3 plates) | LW-PLA, 1 wall + 3 % infill |
 | `AngelWing_3_Hard-parts_PLA.3mf` | Nose, root adaptors, small parts, skid, keys and pins (4 plates) | PLA |
 | `AngelWing_4_Hinge-links_TPU.3mf` | Hinge links (1 plate) | TPU |
 
@@ -70,13 +70,13 @@ The same parts are in [`out/stl/`](out/stl) as single STLs in print orientation,
 | Item | Spec |
 |---|---|
 | Video | DJI O4 Air Unit Lite |
-| Flight controller | SpeedyBee F405 Wing Mini, or a 25.5 mm AIO with servo outputs (INAV) |
+| Flight controller | BetaFPV F405 AIO 2–4S 20 A with an INAV servo target (or SpeedyBee F405 Wing Mini + ESC) |
 | Motor / prop | 1404, 3800–4600 KV on 3S, 4 inch prop |
 | Battery | Tattu 3S 750 mAh (58 × 31 × 21 mm) |
 | Servos | 2 × EMAX ES9051 or the same size |
 | Carbon | 1 tube Ø5 × 3 mm, 400 mm |
 | Magnets | 8 × Ø6 × 3 mm, 4 × Ø5 × 2 mm |
-| Filament | ≈ 125 g LW-PLA, ≈ 80 g PLA, a few grams of TPU |
+| Filament | ≈ 115 g LW-PLA, ≈ 72 g PLA, a few grams of TPU |
 
 The full list with screws and glue is in the build guide.
 
@@ -116,5 +116,5 @@ also writes `out/step/AngelWing_assembly.step`, which is too large for GitHub (a
 
 - Not printed and not flown. The airfoil is a custom reflexed section, not a published one.
 - The magnetic wing joint is unproven; tape the root joints for first flights.
-- At about 360 g it is a fast wing: expect a stall speed around 30 km/h and a firm hand launch.
+- At about 326 g it is a fast wing: expect a stall speed around 28 km/h and a firm hand launch.
 - The camera pocket is sized from published O4 Lite dimensions, which disagree; measure your camera first.

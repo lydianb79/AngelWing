@@ -13,8 +13,8 @@ Sized for the Bambu Lab A1 (256 × 256 × 256 mm).
 | Wingspan | 600 mm |
 | Length (nose face to motor plate) | 308 mm |
 | Wing area | 10.5 dm² |
-| Estimated flying weight | ≈ 360 g (printed parts ≈ 195 g) |
-| Estimated wing loading | ≈ 34 g/dm² |
+| Estimated flying weight | ≈ 326 g (printed parts ≈ 179 g) |
+| Estimated wing loading | ≈ 31 g/dm² |
 | **Centre of gravity** | **161 mm behind the nose face** (two bumps on the underside) |
 
 **Visual build steps:** open `preview/build.html` for the 13 assembly steps as 3D views – each step
@@ -41,19 +41,19 @@ plate has already been sliced once by Bambu Studio. Times and weights are the sl
 
 | Project | Plate | Content | Time | Filament |
 |---|---|---|---|---|
-| `AngelWing_1_Wings_LW-PLA_spiral-vase` | 1, 2 | Inner wing right / left | 1 h 57 each | 17.6 g each |
-| | 3, 4 | Outer wing right / left | 1 h 29 each | 12.8 g each |
+| `AngelWing_1_Wings_LW-PLA_spiral-vase` | 1, 2 | Inner wing right / left | 1 h 48 each | 16.4 g each |
+| | 3, 4 | Outer wing right / left | 1 h 25 each | 12.3 g each |
 | | 5, 6 | Winglet right / left | 31 min each | 2.9 g each |
-| `AngelWing_2_Body_LW-PLA_normal` | 1 | Centre front | 2 h 47 | 27.4 g |
-| | 2 | Centre rear | 1 h 52 | 18.0 g |
+| `AngelWing_2_Body_LW-PLA_normal` | 1 | Centre front | 2 h 33 | 24.3 g |
+| | 2 | Centre rear | 1 h 45 | 16.6 g |
 | | 3 | Hatch | 53 min | 9.4 g |
-| `AngelWing_3_Hard-parts_PLA` | 1 | Nose (20 % infill – it is the nose weight) | 1 h 09 | 30.2 g |
-| | 2 | 4 root adaptors, deck, FC plate, horns, motor cap + plate | 1 h 23 | 37.7 g |
-| | 3 | Belly skid | 10 min | 6.1 g |
+| `AngelWing_3_Hard-parts_PLA` | 1 | Nose (25 % infill – it is the nose weight) | 1 h 16 | 32.4 g |
+| | 2 | 4 root adaptors, deck, FC plate, horns, motor cap + plate | 1 h 15 | 28.9 g |
+| | 3 | Belly skid | 10 min | 3.7 g |
 | | 4 | 18 joint keys, 6 root pins | 19 min | 6.3 g |
 | `AngelWing_4_Hinge-links_TPU` | 1 | 14 hinge links | 8 min | 1.8 g |
 
-About 17 hours of printing in total. The filament presets are Bambu PLA Aero, Bambu PLA Basic and
+About 16 hours of printing in total. The filament presets are Bambu PLA Aero, Bambu PLA Basic and
 Bambu TPU 95A: **if you use another LW-PLA, change the filament preset** (temperature and flow) and
 keep everything else.
 
@@ -77,22 +77,22 @@ slots only work because every layer is one closed line. Print **one part per pla
 |---|---|---|---|
 | `02a_centre_front` | 42 × 122 | 128 | Stands on the front joint face |
 | `02b_centre_rear` | 32 × 124 | 112 | Stands on the joint face |
-| `06_hatch` | 183 × 18 | 40 | Stands on its long edge, 4 walls |
+| `06_hatch` | 183 × 18 | 40 | Stands on its long edge, 2 walls |
 
 ### PLA – `out/stl/PLA/`
 
 | File | Print | Notes |
 |---|---|---|
-| `01_nose` | 1 | Stands on the nose face. Crash bumper and nose weight: 2 walls, **20 % infill** |
+| `01_nose` | 1 | Stands on the nose face. Crash bumper and nose weight: 2 walls, **25 % infill** |
 | `07_battery_deck` | 1 | Flat |
-| `08_fc_plate` | 1 | Flat, posts up |
+| `08_fc_plate` | 1 | Flat, posts up. Slotted holes take 26 mm (BetaFPV AIO) and 25.5 mm (Wing Mini) |
 | `09_motor_cap`, `10_motor_plate` | 1 + 1 | PETG is safer next to the motor |
 | `11_horn_R`, `11_horn_L` | 1 + 1 | Flat |
 | `12_joint_key_x15` | **18** | 8 × 16 × 2 mm, flat. 15 needed |
-| `13_body_adaptor_R`, `13_body_adaptor_L` | 1 + 1 | Root rib glued to the centre section. Flat, magnet bosses up |
-| `14_wing_adaptor_R`, `14_wing_adaptor_L` | 1 + 1 | Root rib glued to the wing. Flat, bosses up |
+| `13_body_adaptor_R`, `13_body_adaptor_L` | 1 + 1 | Root rib glued to the centre section, with lightening holes. Flat, magnet bosses up |
+| `14_wing_adaptor_R`, `14_wing_adaptor_L` | 1 + 1 | Root rib glued to the wing, with lightening holes. Flat, bosses up |
 | `15_root_pin_x4` | **6** | Ø4 × 9 mm, standing. 4 needed |
-| `16_belly_skid` | 1 | Stands on its long edge. PLA, or TPU for more grip and less noise |
+| `16_belly_skid` | 1 | 1 mm shell. Stands on its long edge. PLA, or TPU for more grip and less noise |
 
 ### TPU – `out/stl/TPU/`
 
@@ -132,8 +132,8 @@ Calibration: print a single-wall cube at 250 °C and lower the flow ratio until 
 
 ### LW-PLA normal mode (centre section, hatch)
 
-1 wall, 2 top / 2 bottom layers, 4 % gyroid infill, 8 mm brim, outer wall 40 mm/s, acceleration limited
-to 3000 mm/s², "avoid crossing walls" on, seam at the back. Hatch: 4 walls. The centre section is printed
+1 wall, 2 top / 2 bottom layers, 3 % gyroid infill, 8 mm brim, outer wall 40 mm/s, acceleration limited
+to 3000 mm/s², "avoid crossing walls" on, seam at the back. Hatch: 2 walls. The centre section is printed
 as two pieces of 128 and 112 mm so that no tall, thin foam part has to survive the moving bed. This part will string more than the
 wings; that is the price of the electronics bay and is cleaned up with a knife.
 
@@ -141,9 +141,9 @@ wings; that is the price of the electronics bay and is cleaned up with a knife.
 
 | Part | Walls | Top/bottom | Infill |
 |---|---|---|---|
-| Nose | 2 | 3 | 20 % gyroid |
+| Nose | 2 | 3 | 25 % gyroid (nose weight) |
 | Adaptors, skid, deck, FC plate, horns, keys, pins | 3 | 3 | 100 % (all thin) |
-| Motor cap, motor plate | 4 | 4 | 60 % |
+| Motor cap, motor plate | 3 | 4 | 35 % |
 | TPU hinge links | 2 | 2 | 100 %, slow |
 
 ## 4. Parts list
@@ -153,8 +153,8 @@ wings; that is the price of the electronics bay and is cleaned up with a knife.
 | Item | Spec | Notes |
 |---|---|---|
 | Video | DJI O4 Air Unit Lite | 30.5 × 30.5 mm board, M2 25.5 × 25.5 mm holes, 50 mm camera cable |
-| Flight controller | SpeedyBee F405 Wing Mini **or** BetaFPV F405 AIO (your INAV servo target) | Both use M2 25.5 × 25.5 mm – same plate |
-| ESC | 20–30 A BLHeli_S / AM32 | Only with the Wing Mini; the AIO has ESCs on board |
+| Flight controller | **BetaFPV F405 AIO 2–4S 20 A** with your INAV servo target | ESC on board. 26 × 26 mm M2 holes. Check its 5 V BEC can supply two servos and the receiver |
+| Alternative | SpeedyBee F405 Wing Mini + 20–30 A ESC | About 15 g heavier; the FC plate takes its 25.5 mm pattern too |
 | Motor | 1404, 3800–4600 KV | Mount takes M2 on 9 × 9 up to 12 × 12 mm |
 | Prop | 4 inch, e.g. 4 × 2.4 or 4 × 2.5 | Pusher: mount it so it blows backwards |
 | Battery | Tattu 3S 750 mAh, 58 × 31 × 21 mm | Front edge 57–62 mm behind the nose face (see section 7) |
@@ -237,8 +237,8 @@ controller.
    measure yours first (`CAM` in `cad/angelwing_params.py`).
 2. **O4 Lite.** Screw the air unit to the **underside** of the battery deck (25.5 mm pattern, 1 mm
    spacers). Drop the deck onto the two ledges in the bay and tack it with two dots of UHU Por.
-3. **Flight controller.** Screw it to the FC plate and stick the plate to the bay floor with foam tape.
-   ESC and receiver go beside or behind it.
+3. **Flight controller.** Screw the AIO to the FC plate (the slotted holes take 26 and 25.5 mm) and
+   stick the plate to the bay floor with foam tape. The receiver goes beside or behind it.
 4. **Battery.** Velcro on the deck plus the strap through the two slots.
 5. **Antennas.** Stand the O4 antenna upright against a bay wall; tape the receiver antenna flat under
    one wing, away from the carbon spar.
@@ -254,8 +254,9 @@ is no airflow: do not leave the air unit powered for more than a minute or two w
   of the centreline. Balance on two fingertips on the bumps, battery in, hatch on.
 - Usable range for first flights: 157–163 mm. Never further back than 165 mm.
 - The Tattu pack is 21 mm high and only fits under the hatch with its front edge 57–62 mm behind the nose
-  face. At 58 mm the calculated CG is 162 mm, on the mark. If your model comes out tail-heavy with the
-  battery at 57 mm, add weight in the nose (or print the nose with more infill); do not fly it tail-heavy.
+  face. With the AIO and the nose at 25 % infill, the calculated CG is 161 mm with the battery at 58 mm.
+  If your model comes out tail-heavy with the battery at 57 mm, add weight in the nose; do not fly it
+  tail-heavy. With the Wing Mini + ESC instead, print the nose at about 20 % infill.
 - Elevons: **start neutral, no up-reflex.** The airfoil is reflexed and the wing has 2.5° washout.
 - INAV mixer: start with pitch 60 %, roll 30 %. The elevons are large and roll is sensitive.
 - Check that the elevons move the right way in MANUAL and that stabilisation corrects the right way in
@@ -266,29 +267,30 @@ is no airflow: do not leave the air unit powered for more than a minute or two w
 
 | Group | g |
 |---|---|
-| Nose (PLA, 20 % infill) | 30 |
-| Centre front + rear, hatch | 55 |
-| Wing panels (4) and winglets (2), vase mode | 67 |
-| Root adaptors (4), skid | 30 |
-| Other small PLA / TPU parts | 14 |
-| **Printed total** | **≈ 195** |
-| Electronics, motor, prop, servos | 63 |
-| Carbon, magnets, screws, glue, tape | 32 |
+| Nose (PLA, 25 % infill – includes about 8 g of nose weight) | 32 |
+| Centre front + rear, hatch | 50 |
+| Wing panels (4) and winglets (2), vase mode | 63 |
+| Root adaptors (4, with lightening holes), skid | 19 |
+| Other small PLA / TPU parts | 15 |
+| **Printed total** | **≈ 179** |
+| Electronics (BetaFPV F405 AIO), motor, prop, servos | 48 |
+| Carbon, magnets, screws, glue, tape | 31 |
 | Battery (Tattu 3S 750) | 68 |
-| **Flying weight** | **≈ 360** |
+| **Flying weight** | **≈ 326** |
 
-Printed weights are Bambu Studio's filament figures with the Bambu PLA Aero preset. The swappable wing
-roots (adaptors and magnets) cost about 25 g; gluing the wings on instead saves that.
+Printed weights are Bambu Studio's filament figures with the Bambu PLA Aero preset. The removable wing
+roots (adaptors and magnets) cost about 20 g. Because the nose carries ballast to reach the CG, weight
+saved behind the CG counts double and weight saved ahead of it is mostly put back as nose weight.
 
 Run `.venv/bin/python cad/massprops.py` for the full table and the battery position it implies.
-Weigh your printed wings: an inner panel should be about 18 g, an outer panel about 13 g. Much more
+Weigh your printed wings: an inner panel should be about 16 g, an outer panel about 12 g. Much more
 means the LW-PLA is not foaming enough.
 
 ## 9. What to check on your own parts
 
 - Vase-mode test piece (section 3) before printing all six wing parts.
 - Camera pocket size against your O4 Lite camera.
-- Mounting pattern of your exact flight controller (designed for M2 25.5 × 25.5 mm).
+- Mounting pattern of your exact flight controller (plate takes M2 at 25.5 and 26 mm).
 - Your battery's height: the bay is laid out for the 21 mm Tattu pack at 57–62 mm from the nose face.
 - Motor bolt pattern (slots cover 9 × 9 to 12 × 12 mm, M2).
 - The airfoil is a custom reflexed section, not a published one, and the neutral point is a planform
