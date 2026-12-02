@@ -47,14 +47,15 @@ plate has already been sliced once by Bambu Studio. Times and weights are the sl
 | `AngelWing_2_Body_LW-PLA_normal` | 1 | Centre front | 2 h 35 | 24.6 g |
 | | 2 | Centre rear | 1 h 47 | 16.8 g |
 | | 3 | Hatch | 53 min | 9.4 g |
-| `AngelWing_3_Hard-parts_PLA` | 1 | Nose (21 % infill – it is the nose weight) | 1 h 10 | 30.7 g |
-| | 2 | Skid, deck, FC plate, horns + backplates, servo lids, motor cap + plate | 53 min | 23.8 g |
+| `AngelWing_3_Hard-parts_PLA` | 1 | Nose (21 % infill – it is the nose weight) | 1 h 16 | 30.5 g |
+| | 2 | Skid, deck, FC plate, horns + backplates, servo lids, motor cap + plate | 56 min | 23.6 g |
 | | 3 | 24 joint keys | 18 min | 7.4 g |
 | `AngelWing_4_Hinge-links_TPU` | 1 | 14 hinge links | 8 min | 1.8 g |
 
-About 15 hours of printing in total. The filament presets are Bambu PLA Aero, Bambu PLA Basic and
-Bambu TPU 95A: **if you use another LW-PLA, change the filament preset** (temperature and flow) and
-keep everything else.
+About 15 hours of printing in total. The filament presets are **Bambu PLA Aero** for the wings and body,
+**eSUN PLA+** for the hard parts (the only PLA+ preset Bambu Studio has for the A1; other PLA+ brands print
+at very similar settings) and **Bambu TPU 95A** for the hinge links. With a different LW-PLA, change only
+the filament preset (temperature and flow) and keep everything else.
 
 All tall parts are turned with their long, stiff side along Y, because the A1 moves its bed along Y.
 Do not re-arrange or auto-orient them.
@@ -78,7 +79,7 @@ slots only work because every layer is one closed line. Print **one part per pla
 | `02b_centre_rear` | 32 × 124 | 112 | Stands on the joint face |
 | `06_hatch` | 183 × 18 | 40 | Stands on its long edge, 2 walls |
 
-### PLA – `out/stl/PLA/`
+### PLA+ – `out/stl/PLA/`
 
 | File | Print | Notes |
 |---|---|---|
@@ -134,7 +135,7 @@ to 3000 mm/s², "avoid crossing walls" on, seam at the back. Hatch: 2 walls. The
 as two pieces of 128 and 112 mm so that no tall, thin foam part has to survive the moving bed. This part will string more than the
 wings; that is the price of the electronics bay and is cleaned up with a knife.
 
-### PLA and TPU
+### PLA+ and TPU
 
 | Part | Walls | Top/bottom | Infill |
 |---|---|---|---|

@@ -46,11 +46,11 @@ with a 0.4 mm nozzle.
 |---|---|---|
 | `AngelWing_1_Wings_LW-PLA_spiral-vase.3mf` | Inner wings, outer wings, winglets (6 plates) | LW-PLA, spiral vase |
 | `AngelWing_2_Body_LW-PLA_normal.3mf` | Centre body front and rear, hatch (3 plates) | LW-PLA, 1 wall + 3 % infill |
-| `AngelWing_3_Hard-parts_PLA.3mf` | Nose, small parts and skid, joint keys (3 plates) | PLA |
+| `AngelWing_3_Hard-parts_PLA.3mf` | Nose, small parts and skid, joint keys (3 plates) | PLA+ |
 | `AngelWing_4_Hinge-links_TPU.3mf` | Hinge links (1 plate) | TPU |
 
-The filament presets are Bambu PLA Aero, PLA Basic and TPU 95A. With another LW-PLA, change the filament
-preset and keep the rest. **Print a 25 mm test of an inner wing first** to check the ribs and the spar fit.
+The filament presets are Bambu PLA Aero (wings, body), eSUN PLA+ (hard parts) and Bambu TPU 95A (hinge
+links). With another LW-PLA or PLA+, change only the filament preset and keep the rest. **Print a 25 mm test of an inner wing first** to check the ribs and the spar fit.
 
 The same parts are in [`out/stl/`](out/stl) as single STLs in print orientation, and in
 [`out/step/`](out/step) as STEP.

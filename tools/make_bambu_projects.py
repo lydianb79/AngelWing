@@ -54,8 +54,8 @@ PROJECTS = {
                 ("Centre body REAR", [("LW-PLA/02b_centre_rear", 1, {}, "Centre body rear")]),
                 ("Hatch", [("LW-PLA/06_hatch", 1, {"wall_loops": "2"}, "Hatch")])]),
     "3_Hard-parts_PLA": dict(
-        title="AngelWing Seraph 600 - 3 Hard parts (PLA)",
-        process="0.20mm Standard @BBL A1", filament="Bambu PLA Basic @BBL A1",
+        title="AngelWing Seraph 600 - 3 Hard parts (PLA+)",
+        process="0.20mm Standard @BBL A1", filament="eSUN PLA+ @BBL A1",
         settings={"wall_loops": "3", "top_shell_layers": "4", "bottom_shell_layers": "4", "sparse_infill_density": "100%",
                   "sparse_infill_pattern": "zig-zag", "enable_support": "0", "brim_type": "auto_brim"},
         plates=[("Nose (21 % infill = nose weight)", [("PLA/01_nose", 1, {"wall_loops": "2", "top_shell_layers": "3", "bottom_shell_layers": "3",
