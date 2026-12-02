@@ -27,6 +27,7 @@ MACHINE = "Bambu Lab A1 0.4 nozzle"
 
 SLOW = {"outer_wall_speed": "40", "inner_wall_speed": "60", "sparse_infill_speed": "80", "default_acceleration": "3000",
         "outer_wall_acceleration": "2000", "travel_speed": "250"}
+LID = {"wall_loops": "2", "top_shell_layers": "3", "bottom_shell_layers": "2", "sparse_infill_density": "15%", "sparse_infill_pattern": "gyroid"}
 HARD = {"wall_loops": "3", "sparse_infill_density": "35%", "sparse_infill_pattern": "gyroid"}
 # key = file name;  plates = [(plate name, [(stl, copies, per-object settings, object name)])]
 PROJECTS = {
@@ -57,12 +58,13 @@ PROJECTS = {
         process="0.20mm Standard @BBL A1", filament="Bambu PLA Basic @BBL A1",
         settings={"wall_loops": "3", "top_shell_layers": "4", "bottom_shell_layers": "4", "sparse_infill_density": "100%",
                   "sparse_infill_pattern": "zig-zag", "enable_support": "0", "brim_type": "auto_brim"},
-        plates=[("Nose (16 % infill = nose weight)", [("PLA/01_nose", 1, {"wall_loops": "2", "top_shell_layers": "3", "bottom_shell_layers": "3",
-                                                             "sparse_infill_density": "16%", "sparse_infill_pattern": "gyroid"}, "Nose")]),
+        plates=[("Nose (21 % infill = nose weight)", [("PLA/01_nose", 1, {"wall_loops": "2", "top_shell_layers": "3", "bottom_shell_layers": "3",
+                                                             "sparse_infill_density": "21%", "sparse_infill_pattern": "gyroid"}, "Nose")]),
                 ("Small parts + belly skid",
                  [("PLA/13_belly_skid", 1, {}, "Belly skid"), ("PLA/07_battery_deck", 1, {}, "Battery deck"),
                   ("PLA/08_fc_plate", 1, {}, "FC plate"), ("PLA/11_horn_R", 1, {}, "Control horn right"),
                   ("PLA/11_horn_L", 1, {}, "Control horn left"), ("PLA/11_horn_backplate_x2", 2, {}, "Horn backplate"),
+                  ("PLA/15_servo_lid_R", 1, LID, "Servo lid right"), ("PLA/15_servo_lid_L", 1, LID, "Servo lid left"),
                   ("PLA/09_motor_cap", 1, HARD, "Motor cap"), ("PLA/10_motor_plate", 1, HARD, "Motor plate")]),
                 ("24 joint keys", [("PLA/12_joint_key_x21", 24, {}, "Joint key")])]),
     "4_Hinge-links_TPU": dict(

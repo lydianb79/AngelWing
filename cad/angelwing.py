@@ -140,7 +140,7 @@ def layout():
     L["cam_z"] = G.zmid(0, 7.0)
     sp = SERVO_POCKET
     xs, ys = (sp["x0"], sp["x0"] + SERVO["l"]), (sp["y0"], sp["y0"] + SERVO["w"])
-    L["servo_floor"] = min(G.surf(y, x, 1) for x in xs for y in ys) - SERVO["t"]
+    L["servo_floor"] = min(G.surf(y, x, 1) for x in xs for y in ys) - SERVO["t"] - SERVO_LID["drop"]   # room for the flush lid
     L["servo_skin"] = min(L["servo_floor"] - G.surf(y, x, -1) for x in xs for y in ys)
     L["spar_wall"] = min(min(SPAR["z"] - SPAR["d"] / 2 - G.surf(y, SPAR["x"], -1), G.surf(y, SPAR["x"], 1) - SPAR["z"] - SPAR["d"] / 2)
                          for y in range(0, int(SPAR["half"]) + 1, 10))
@@ -368,6 +368,21 @@ def channel_touch_y():
             return y
         y += 0.05
     return a[1]
+
+
+def build_servo_lid():
+    """flush lid for the right servo pocket: top = the wing skin, bottom = flat (prints flat side down),
+    with a slot for the servo arm. Held by clear tape so the servo stays accessible."""
+    sl = SERVO_LID
+    z_lid = L["servo_floor"] + SERVO["t"] - 0.4 + sl["gap"]       # servo is SERVO["t"] - 0.4 high
+    skin = loft([88, 94, 100, 106, 112, 118, 124, 130, 136, 142, 148, 154])
+    lid = prism(servo_pocket_pts(-sl["edge"]), z_lid, 80).intersect(skin)
+    t_min = min(G.surf(y, x, 1) - z_lid for x, y in servo_pocket_pts(-sl["edge"]))
+    assert t_min >= 0.8, ("servo lid too thin", t_min)
+    ax, ay = SERVO_POCKET["x0"] + sl["arm_x"], SERVO_POCKET["y0"] + sl["arm_y"]
+    lid = lid.cut(box(ax - sl["slot"][0] / 2, ax + sl["slot"][0] / 2, ay - sl["slot"][1] / 2, ay + sl["slot"][1] / 2, -80, 80))
+    print("servo lid: %.1f..%.1f mm thick" % (t_min, max(G.surf(y, x, 1) - z_lid for x, y in servo_pocket_pts())))
+    return lid.clean()
 
 
 def build_wing():
@@ -640,7 +655,7 @@ def main():
     skid = build_skid()
     deck, fcp = build_deck(), build_fc_plate()
     cap, mplate = build_motor_mount()
-    horn, key, back = build_horn(), build_key(), build_horn_backplate()
+    horn, key, back, lid = build_horn(), build_key(), build_horn_backplate(), build_servo_lid()
     link, link_flat = build_hinge_link()
     X, Y, Z = (1, 0, 0), (0, 1, 0), (0, 0, 1)
     ph = math.degrees(G.spine(G.A_SPLIT)[2])
@@ -665,6 +680,8 @@ def main():
         "11_horn_L": (mirror_y(horn), "PLA", BLACK, [(X, -90)], (20, -60, 35)),
         "11_horn_backplate_x2": (back, "PLA", BLACK, [], (20, 60, -35)),
         "11_horn_backplate_L": (mirror_y(back), "PLA", BLACK, [], (20, -60, -35), "display"),
+        "15_servo_lid_R": (lid, "PLA", GREY, [], (0, 0, 40)),
+        "15_servo_lid_L": (mirror_y(lid), "PLA", GREY, [], (0, 0, 40)),
         "12_joint_key_x21": (key, "PLA", BLACK, [(Y, 90)], (0, 85, 0)),
         "13_belly_skid": (skid, "PLA", RED, [(X, 90), (Z, 90)], (0, 0, -45)),
         "14_hinge_link_x12": (link, "TPU", BLACK, link_flat, (0, 60, 30)),

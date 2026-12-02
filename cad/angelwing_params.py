@@ -39,3 +39,7 @@ SKID = dict(x0=45.0, x1=225.0, w=9.0, t=1.0)
 ROOT_KEYS_X = (125.0, 190.0, 240.0)             # flat joint keys in the glued wing root (each side)
 HORN_STEM = dict(u0=8.3, u1=15.7, t=2.0)        # horn stem through the elevon: x from the hinge line, thickness
 HORN_BACK = dict(t=1.2, margin=3.0, w=10.0)     # backplate under the elevon that clamps the stem
+SERVO_LID = dict(drop=1.2, gap=0.2, edge=0.2, arm_y=23.5, arm_x=8.0, slot=(18.0, 6.0))
+# flush PLA lid over each servo pocket: the pocket is 'drop' deeper than the servo needs, the lid's top is the wing
+# skin, its bottom is flat. The servo arm comes up through a slot of slot[0] (chordwise swing) x slot[1] mm,
+# centred arm_x behind and arm_y outboard of the pocket corner.

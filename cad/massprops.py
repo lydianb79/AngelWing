@@ -34,8 +34,8 @@ BATTERY_G = 68.0
 
 
 # filament weights reported by Bambu Studio for the sliced projects (A1, Bambu PLA Aero / PLA Basic), grams per part
-SLICED = {"01_nose": 28.2, "02a_centre_front": 24.6, "02b_centre_rear": 16.8, "03_wing_inner": 17.2, "04_wing_outer": 12.3,
-          "05_winglet": 2.85, "06_hatch": 9.4, "13_belly_skid": 3.7}
+SLICED = {"01_nose": 30.7, "02a_centre_front": 24.6, "02b_centre_rear": 16.8, "03_wing_inner": 17.2, "04_wing_outer": 12.3,
+          "05_winglet": 2.85, "06_hatch": 9.4, "13_belly_skid": 3.7, "15_servo_lid": 2.33}
 SMALL_PLA_FACTOR = 1.249      # calibrated so the small PLA parts add up to the sliced plate (14.5 g without the skid)
 
 
