@@ -14,7 +14,7 @@ and a 1404 motor. Designed for the Bambu Lab A1 in LW-PLA and PLA.
 | Wingspan | 600 mm |
 | Length | 308 mm |
 | Wing area | 10.5 dm² |
-| Estimated flying weight | ≈ 305 g |
+| Estimated flying weight | ≈ 306 g |
 | Estimated wing loading | ≈ 29 g/dm² |
 | Centre of gravity | 161 mm behind the nose face (two bumps on the underside) |
 | Print time | ≈ 15 h on a Bambu Lab A1 |
@@ -115,5 +115,5 @@ also writes `out/step/AngelWing_assembly.step`, which is too large for GitHub (a
 ## Known limits
 
 - Not printed and not flown. The airfoil is a custom reflexed section, not a published one.
-- At about 305 g it is a fast wing: expect a stall speed around 27 km/h and a firm hand launch.
+- At about 306 g it is a fast wing: expect a stall speed around 27 km/h and a firm hand launch.
 - The camera pocket is sized from published O4 Lite dimensions, which disagree; measure your camera first.

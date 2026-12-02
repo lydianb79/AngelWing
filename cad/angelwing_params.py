@@ -37,3 +37,5 @@ HINGE_S = (12.0, 48.0, 84.0, 122.0, 155.0, 186.0)   # TPU hinge link positions a
 HINGE_LINK = dict(l=13.0, w=9.4, t=0.8)
 SKID = dict(x0=45.0, x1=225.0, w=9.0, t=1.0)
 ROOT_KEYS_X = (125.0, 190.0, 240.0)             # flat joint keys in the glued wing root (each side)
+HORN_STEM = dict(u0=8.3, u1=15.7, t=2.0)        # horn stem through the elevon: x from the hinge line, thickness
+HORN_BACK = dict(t=1.2, margin=3.0, w=10.0)     # backplate under the elevon that clamps the stem

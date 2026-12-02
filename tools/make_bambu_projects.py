@@ -62,7 +62,7 @@ PROJECTS = {
                 ("Small parts + belly skid",
                  [("PLA/13_belly_skid", 1, {}, "Belly skid"), ("PLA/07_battery_deck", 1, {}, "Battery deck"),
                   ("PLA/08_fc_plate", 1, {}, "FC plate"), ("PLA/11_horn_R", 1, {}, "Control horn right"),
-                  ("PLA/11_horn_L", 1, {}, "Control horn left"),
+                  ("PLA/11_horn_L", 1, {}, "Control horn left"), ("PLA/11_horn_backplate_x2", 2, {}, "Horn backplate"),
                   ("PLA/09_motor_cap", 1, HARD, "Motor cap"), ("PLA/10_motor_plate", 1, HARD, "Motor plate")]),
                 ("24 joint keys", [("PLA/12_joint_key_x21", 24, {}, "Joint key")])]),
     "4_Hinge-links_TPU": dict(

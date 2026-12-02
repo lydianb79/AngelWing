@@ -324,8 +324,11 @@ def servo_pocket_pts(grow=0.0):
 
 
 def horn_pocket_pts(grow=0.0):
-    hx = G.hinge_x(HORN_Y)
-    x0, x1, y0, y1 = hx + 7.0 - grow, hx + 17.2 + grow, HORN_Y - 1.1 - grow, HORN_Y + 1.1 + grow
+    """slot for the horn stem, open at the top, floor = the bottom skin (cut through by hand: vase mode cannot
+    print a hole straight through the elevon). Pointed towards the root so every vase layer is supported."""
+    hx, st = G.hinge_x(HORN_Y), HORN_STEM
+    x0, x1 = hx + st["u0"] - 0.2 - grow, hx + st["u1"] + 0.2 + grow
+    y0, y1 = HORN_Y - st["t"] / 2 - 0.15 - grow, HORN_Y + st["t"] / 2 + 0.15 + grow
     return [(x0, y0), ((x0 + x1) / 2, y0 - (x1 - x0) / 2), (x1, y0), (x1, y1), (x0, y1)]
 
 
@@ -510,15 +513,45 @@ def build_motor_mount():
     return cap.clean(), plate_.clean()
 
 
+def horn_back_extent():
+    hx, st, b = G.hinge_x(HORN_Y), HORN_STEM, HORN_BACK
+    x0, x1 = hx + st["u0"] - b["margin"], hx + st["u1"] + b["margin"]
+    zflat = min(G.surf(HORN_Y, x0 + (x1 - x0) * i / 8, -1) for i in range(9)) - b["t"]
+    return x0, x1, zflat
+
+
 def build_horn():
-    """control horn, modelled in place on the right elevon (2 mm plate in the x-z plane)."""
-    hx = G.hinge_x(HORN_Y)
-    z0 = G.surf(HORN_Y, hx, 1)
-    pts = [(7.2, -4.3), (17.0, -4.3), (17.0, 1.2), (3.5, 19.0), (-3.2, 19.0), (-3.2, 6.5), (7.2, 1.2)]
-    wp = cq.Workplane("XZ").polyline(pts).close().extrude(1.0, both=True)
-    for hz in (9.0, 12.5, 16.0):
-        wp = wp.cut(cq.Workplane("XZ").center(0, hz).circle(0.75).extrude(3, both=True))
-    return wp.val().translate(Vector(hx, HORN_Y, z0))
+    """through-the-surface control horn (right elevon): 2 mm arm in the x-z plane with four pushrod holes
+    above the hinge line, a foot that follows the top skin, a one-sided pad (printable flat, no supports)
+    and a stem that goes through the elevon into the backplate."""
+    hx, y, st = G.hinge_x(HORN_Y), HORN_Y, HORN_STEM
+
+    def top(u):
+        return G.surf(y, hx + u, 1)
+    zr = top(10.0)
+    zb = horn_back_extent()[2] - 1.0                  # stem sticks out 1 mm below the backplate: trim flush
+    front = [(hx + u, top(u)) for u in (2.0, 4.0, 6.0, st["u0"])]
+    back = [(hx + u, top(u)) for u in (st["u1"], 17.0)]
+    pts = front + [(hx + st["u0"], zb), (hx + st["u1"], zb)] + back + \
+        [(hx + 17.0, zr + 3.0), (hx + 4.0, zr + 19.0), (hx - 3.5, zr + 19.0), (hx - 3.5, zr + 5.0), (hx + 2.0, top(2.0) + 1.5)]
+    arm = cq.Workplane("XZ").polyline(pts).close().extrude(st["t"] / 2, both=True).val().translate(Vector(0, y, 0))
+    foot = [(hx + u, top(u)) for u in (2.0, 5.0, 8.0, 11.0, 14.0, 17.0)]
+    pad = cq.Workplane("XZ").polyline(foot + [(x, z + 1.2) for x, z in reversed(foot)]).close().extrude(-4.0).val()
+    horn = arm.fuse(pad.translate(Vector(0, y + st["t"] / 2, 0)))
+    for hz in (7.0, 10.0, 13.0, 16.0):
+        horn = horn.cut(cyl((hx, y - 5, zr + hz), (hx, y + 5, zr + hz), 0.8))
+    return horn.clean()
+
+
+def build_horn_backplate():
+    """flat-bottomed backplate under the elevon; its top follows the bottom skin, the stem passes the slot."""
+    hx, y, st, b = G.hinge_x(HORN_Y), HORN_Y, HORN_STEM, HORN_BACK
+    x0, x1, zflat = horn_back_extent()
+    xs = [x0 + (x1 - x0) * i / 8 for i in range(9)]
+    prof = [(x0, zflat), (x1, zflat)] + [(x, G.surf(y, x, -1)) for x in reversed(xs)]
+    plate_ = cq.Workplane("XZ").polyline(prof).close().extrude(b["w"] / 2, both=True).val().translate(Vector(0, y, 0))
+    slot = box(hx + st["u0"] - 0.15, hx + st["u1"] + 0.15, y - st["t"] / 2 - 0.1, y + st["t"] / 2 + 0.1, zflat - 1, zflat + 10)
+    return plate_.cut(slot).clean()
 
 
 def build_key():
@@ -607,7 +640,7 @@ def main():
     skid = build_skid()
     deck, fcp = build_deck(), build_fc_plate()
     cap, mplate = build_motor_mount()
-    horn, key = build_horn(), build_key()
+    horn, key, back = build_horn(), build_key(), build_horn_backplate()
     link, link_flat = build_hinge_link()
     X, Y, Z = (1, 0, 0), (0, 1, 0), (0, 0, 1)
     ph = math.degrees(G.spine(G.A_SPLIT)[2])
@@ -629,15 +662,23 @@ def main():
         "09_motor_cap": (cap, "PLA", GOLD, [(Y, 90)], (60, 0, 0)),
         "10_motor_plate": (mplate, "PLA", GREY, [(Y, 90)], (85, 0, 0)),
         "11_horn_R": (horn, "PLA", BLACK, [(X, 90)], (20, 60, 35)),
-        "11_horn_L": (mirror_y(horn), "PLA", BLACK, [(X, 90)], (20, -60, 35)),
+        "11_horn_L": (mirror_y(horn), "PLA", BLACK, [(X, -90)], (20, -60, 35)),
+        "11_horn_backplate_x2": (back, "PLA", BLACK, [], (20, 60, -35)),
+        "11_horn_backplate_L": (mirror_y(back), "PLA", BLACK, [], (20, -60, -35), "display"),
         "12_joint_key_x21": (key, "PLA", BLACK, [(Y, 90)], (0, 85, 0)),
         "13_belly_skid": (skid, "PLA", RED, [(X, 90), (Z, 90)], (0, 0, -45)),
         "14_hinge_link_x12": (link, "TPU", BLACK, link_flat, (0, 60, 30)),
     }
     asm = cq.Assembly(name="AngelWing_Seraph_600")
     report, tess = [], []
-    for name, (shape, mat, col, rot, ex) in parts.items():
+    for name, spec in parts.items():
+        shape, mat, col, rot, ex = spec[:5]
         assert shape.isValid(), name
+        if len(spec) > 5:                               # display-only copy (mirror of a symmetric part): viewer only
+            vs, tris = shape.tessellate(0.12, 0.25)
+            tess.append(dict(name=name, material=mat, color=list(col), explode=list(ex),
+                             pos=[round(v, 2) for p in vs for v in (p.x, p.y, p.z)], idx=[i for t in tris for i in t]))
+            continue
         fname = "%s_%s" % (name, mat)
         os.makedirs(os.path.join(OUT, "stl", mat), exist_ok=True)
         cq.exporters.export(cq.Workplane(obj=shape), os.path.join(OUT, "step", fname + ".step"))

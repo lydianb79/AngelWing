@@ -60,7 +60,7 @@ def part_mass(r):
 
 
 def compute(data):
-    rows = [(r["name"], part_mass(r), r["cx"]) for r in data["report"]]
+    rows = [(r["name"], part_mass(r) * (2 if r["name"].endswith("_x2") else 1), r["cx"]) for r in data["report"]]
     printed = sum(m for _, m, _ in rows)
     items = rows + HARDWARE
     m0 = sum(m for _, m, _ in items)

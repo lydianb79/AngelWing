@@ -128,7 +128,7 @@ def extras(layout):
         out.append(sv)
         pr = M("pushrod_" + tag, DARK)
         hx = G.hinge_x(P.HORN_Y)
-        pr.cyl((sp["x0"] + 8, ya, zs + 8), (hx, sg * P.HORN_Y, G.surf(P.HORN_Y, hx, 1) + 12.5), 0.8, n=8)
+        pr.cyl((sp["x0"] + 8, ya, zs + 8), (hx, sg * P.HORN_Y, G.surf(P.HORN_Y, hx + 10, 1) + 13.0), 0.8, n=8)
         out.append(pr)
     bz = layout["bat_bottom"]
     out.append(M("battery", YEL).box(P.BAT["x0"], P.BAT["x0"] + P.BAT["l"], -P.BAT["w"] / 2, P.BAT["w"] / 2, bz, bz + P.BAT["h"]))
@@ -156,6 +156,7 @@ def extras(layout):
 
 def wing(tag):
     return ["03_wing_inner_" + tag, "04_wing_outer_" + tag, "05_winglet_" + tag, "11_horn_" + tag,
+            "11_horn_backplate_x2" if tag == "R" else "11_horn_backplate_L",
             "keys_split_" + tag, "keys_winglet_" + tag, "hinge_links_" + tag, "servo_" + tag, "pushrod_" + tag]
 
 
@@ -199,16 +200,16 @@ STEPS = [
          cam=(255, 38, 800, (270, 175, 5)),
          labels=[("03_wing_inner_R", "Inner wing"), ("04_wing_outer_R", "Outer wing"), ("keys_split_R", "3 keys"), ("05_winglet_R", "Winglet"), ("keys_winglet_R", "2 keys")]),
     dict(title="Cut the elevon free and hinge it",
-         text="Cut through the top skin along the red line with a sharp knife: along the hinge (the groove underneath guides the blade), and across at both ends to the notches in the trailing edge. Sand a 1 mm gap. Glue six TPU links into the elevon slots, then into the wing. Glue the horn into its pocket.",
-         need=["Sharp knife", "6 TPU hinge links per wing", "Control horn", "CA glue"],
+         text="Cut through the top skin along the red line with a sharp knife: along the hinge (the groove underneath guides the blade), and across at both ends to the notches in the trailing edge. Sand a 1 mm gap. Glue six TPU links into the elevon slots, then into the wing. Horn: push the knife through the floor of the horn slot, push the horn stem through from the top, slide the backplate on from below, glue both and trim the stem flush.",
+         need=["Sharp knife", "6 TPU hinge links per wing", "Control horn + backplate", "CA glue"],
          base=["03_wing_inner_R", "04_wing_outer_R", "05_winglet_R"],
-         new={"hinge_line_R": (0, 0, 0), "hinge_links_R": (0, 0, 28), "11_horn_R": (0, 0, 40)},
+         new={"hinge_line_R": (0, 0, 0), "hinge_links_R": (0, 0, 28), "11_horn_R": (0, 0, 40), "11_horn_backplate_x2": (0, 0, -30)},
          cam=(300, 42, 700, (300, 160, 5)),
-         labels=[("hinge_line_R", "Cut here"), ("hinge_links_R", "6 TPU links under the skin"), ("11_horn_R", "Horn")]),
+         labels=[("hinge_line_R", "Cut here"), ("hinge_links_R", "6 TPU links under the skin"), ("11_horn_R", "Horn from the top"), ("11_horn_backplate_x2", "Backplate from below")]),
     dict(title="Servo and pushrod",
          text="Centre the servo first. Lay it flat in the pocket, output shaft towards the wing tip, arm pointing up. Push the lead through the slot until it comes out of the wing root. Fix with a few drops of hot glue, then fit the pushrod.",
          need=["Servo ES9051 + extension lead", "Pushrod Ø1.2–1.5 mm", "Hot glue"],
-         base=["03_wing_inner_R", "04_wing_outer_R", "05_winglet_R", "11_horn_R"],
+         base=["03_wing_inner_R", "04_wing_outer_R", "05_winglet_R", "11_horn_R", "11_horn_backplate_x2"],
          new={"servo_R": (0, 0, 45), "pushrod_R": (0, 0, 28)},
          cam=(250, 48, 560, (235, 130, 5)),
          labels=[("servo_R", "Servo"), ("pushrod_R", "Pushrod"), ("11_horn_R", "Horn")]),

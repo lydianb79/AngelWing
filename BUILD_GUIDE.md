@@ -13,7 +13,7 @@ Sized for the Bambu Lab A1 (256 × 256 × 256 mm).
 | Wingspan | 600 mm |
 | Length (nose face to motor plate) | 308 mm |
 | Wing area | 10.5 dm² |
-| Estimated flying weight | ≈ 305 g (printed parts ≈ 162 g) |
+| Estimated flying weight | ≈ 306 g (printed parts ≈ 163 g) |
 | Estimated wing loading | ≈ 29 g/dm² |
 | **Centre of gravity** | **161 mm behind the nose face** (two bumps on the underside) |
 
@@ -48,7 +48,7 @@ plate has already been sliced once by Bambu Studio. Times and weights are the sl
 | | 2 | Centre rear | 1 h 47 | 16.8 g |
 | | 3 | Hatch | 53 min | 9.4 g |
 | `AngelWing_3_Hard-parts_PLA` | 1 | Nose (16 % infill – it is the nose weight) | 1 h 03 | 28.2 g |
-| | 2 | Skid, deck, FC plate, horns, motor cap + plate | 41 min | 18.2 g |
+| | 2 | Skid, deck, FC plate, horns + backplates, motor cap + plate | 43 min | 19.2 g |
 | | 3 | 24 joint keys | 18 min | 7.4 g |
 | `AngelWing_4_Hinge-links_TPU` | 1 | 14 hinge links | 8 min | 1.8 g |
 
@@ -86,7 +86,8 @@ slots only work because every layer is one closed line. Print **one part per pla
 | `07_battery_deck` | 1 | Flat |
 | `08_fc_plate` | 1 | Flat, posts up. Slotted holes take 26 mm (BetaFPV AIO) and 25.5 mm (Wing Mini) |
 | `09_motor_cap`, `10_motor_plate` | 1 + 1 | PETG is safer next to the motor |
-| `11_horn_R`, `11_horn_L` | 1 + 1 | Flat |
+| `11_horn_R`, `11_horn_L` | 1 + 1 | Through-the-surface horn: arm with 4 holes, foot pad, stem. Flat, pad up |
+| `11_horn_backplate_x2` | **2** | Clamps the horn stem under the elevon. Flat side down |
 | `12_joint_key_x21` | **24** | 8 × 16 × 2 mm, flat. 21 needed |
 | `13_belly_skid` | 1 | 1 mm shell. Stands on its long edge. PLA, or TPU for more grip and less noise |
 
@@ -189,7 +190,11 @@ Dry-fit every step before gluing.
 4. **Hinge.** Glue six TPU links into the slots in the elevon (three per panel, directly under the top
    skin), then into the matching slots in the wing. The bevel under the hinge gives the down-travel.
    A strip of tape along the top works instead of, or as well as, the links.
-5. **Horn.** Glue the horn into the pocket in the elevon, holes forward, above the hinge line.
+5. **Horn.** The slot in the top of the elevon has a thin floor (the bottom skin – vase mode cannot print
+   a hole straight through). Push a knife through the floor to open it. Push the horn stem through from
+   the top, pad on the skin and holes forward over the hinge line. Slide the backplate onto the stem
+   from below, glue horn, stem and backplate with CA and trim the stem flush. The horn now clamps both
+   skins instead of hanging on the top skin alone. Use the second hole from the top to start.
 6. **Servo.** Centre it with a servo tester. Lay it flat in the pocket with the output shaft towards
    the wing tip and the arm pointing up. Push the lead through the channel until it comes out of the
    root – it is an 8.6 × 3.6 mm slot, so a standard servo plug passes. Fix the servo with a few drops
@@ -265,12 +270,12 @@ is no airflow: do not leave the air unit powered for more than a minute or two w
 | Centre front + rear, hatch | 51 |
 | Wing panels (4) and winglets (2), vase mode | 65 |
 | Skid | 4 |
-| Other small PLA / TPU parts, joint keys | 15 |
-| **Printed total** | **≈ 162** |
+| Other small PLA / TPU parts, joint keys | 16 |
+| **Printed total** | **≈ 163** |
 | Electronics (BetaFPV F405 AIO), motor, prop, servos | 48 |
 | Carbon, hatch magnets, screws, glue, tape | 27 |
 | Battery (Tattu 3S 750) | 68 |
-| **Flying weight** | **≈ 305** |
+| **Flying weight** | **≈ 306** |
 
 Printed weights are Bambu Studio's filament figures with the Bambu PLA Aero preset. Because the nose
 carries ballast to reach the CG, weight saved behind the CG counts double and weight saved ahead of it
