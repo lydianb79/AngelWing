@@ -13,11 +13,11 @@ Sized for the Bambu Lab A1 (256 × 256 × 256 mm).
 | Wingspan | 600 mm |
 | Length (nose face to motor plate) | 308 mm |
 | Wing area | 10.5 dm² |
-| Estimated flying weight | ≈ 326 g (printed parts ≈ 179 g) |
-| Estimated wing loading | ≈ 31 g/dm² |
+| Estimated flying weight | ≈ 305 g (printed parts ≈ 162 g) |
+| Estimated wing loading | ≈ 29 g/dm² |
 | **Centre of gravity** | **161 mm behind the nose face** (two bumps on the underside) |
 
-**Visual build steps:** open `preview/build.html` for the 13 assembly steps as 3D views – each step
+**Visual build steps:** open `preview/build.html` for the 11 assembly steps as 3D views – each step
 shows the parts being added, sliding into place, with labels. This document is the reference text.
 
 ## 1. Files
@@ -27,7 +27,7 @@ shows the parts being added, sliding into place, with labels. This document is t
 | `projects/` | **Four Bambu Studio projects for the A1 with plates and settings ready** – start here |
 | `out/stl/<material>/` | The same parts as single STLs, sorted by material and print mode, **already in print orientation** |
 | `out/step/` | All parts in flying position + `AngelWing_assembly.step` |
-| `preview/build.html` | **Step-by-step visual assembly guide** (13 steps) |
+| `preview/build.html` | **Step-by-step visual assembly guide** (11 steps) |
 | `preview/index.html` | 3D assembly viewer (explode, X-ray, hide parts) |
 | `cad/` | Parametric source. Change a number in `cad/angelwing_params.py`, then run `.venv/bin/python cad/angelwing.py` |
 | `tools/make_bambu_projects.py` | Rebuilds and re-slices the four projects and checks every vase layer |
@@ -41,19 +41,18 @@ plate has already been sliced once by Bambu Studio. Times and weights are the sl
 
 | Project | Plate | Content | Time | Filament |
 |---|---|---|---|---|
-| `AngelWing_1_Wings_LW-PLA_spiral-vase` | 1, 2 | Inner wing right / left | 1 h 48 each | 16.4 g each |
+| `AngelWing_1_Wings_LW-PLA_spiral-vase` | 1, 2 | Inner wing right / left | 1 h 54 each | 17.2 g each |
 | | 3, 4 | Outer wing right / left | 1 h 25 each | 12.3 g each |
 | | 5, 6 | Winglet right / left | 31 min each | 2.9 g each |
-| `AngelWing_2_Body_LW-PLA_normal` | 1 | Centre front | 2 h 33 | 24.3 g |
-| | 2 | Centre rear | 1 h 45 | 16.6 g |
+| `AngelWing_2_Body_LW-PLA_normal` | 1 | Centre front | 2 h 35 | 24.6 g |
+| | 2 | Centre rear | 1 h 47 | 16.8 g |
 | | 3 | Hatch | 53 min | 9.4 g |
-| `AngelWing_3_Hard-parts_PLA` | 1 | Nose (25 % infill – it is the nose weight) | 1 h 16 | 32.4 g |
-| | 2 | 4 root adaptors, deck, FC plate, horns, motor cap + plate | 1 h 15 | 28.9 g |
-| | 3 | Belly skid | 10 min | 3.7 g |
-| | 4 | 18 joint keys, 6 root pins | 19 min | 6.3 g |
+| `AngelWing_3_Hard-parts_PLA` | 1 | Nose (16 % infill – it is the nose weight) | 1 h 03 | 28.2 g |
+| | 2 | Skid, deck, FC plate, horns, motor cap + plate | 41 min | 18.2 g |
+| | 3 | 24 joint keys | 18 min | 7.4 g |
 | `AngelWing_4_Hinge-links_TPU` | 1 | 14 hinge links | 8 min | 1.8 g |
 
-About 16 hours of printing in total. The filament presets are Bambu PLA Aero, Bambu PLA Basic and
+About 15 hours of printing in total. The filament presets are Bambu PLA Aero, Bambu PLA Basic and
 Bambu TPU 95A: **if you use another LW-PLA, change the filament preset** (temperature and flow) and
 keep everything else.
 
@@ -83,22 +82,19 @@ slots only work because every layer is one closed line. Print **one part per pla
 
 | File | Print | Notes |
 |---|---|---|
-| `01_nose` | 1 | Stands on the nose face. Crash bumper and nose weight: 2 walls, **25 % infill** |
+| `01_nose` | 1 | Stands on the nose face. Crash bumper and nose weight: 2 walls, **16 % infill** |
 | `07_battery_deck` | 1 | Flat |
 | `08_fc_plate` | 1 | Flat, posts up. Slotted holes take 26 mm (BetaFPV AIO) and 25.5 mm (Wing Mini) |
 | `09_motor_cap`, `10_motor_plate` | 1 + 1 | PETG is safer next to the motor |
 | `11_horn_R`, `11_horn_L` | 1 + 1 | Flat |
-| `12_joint_key_x15` | **18** | 8 × 16 × 2 mm, flat. 15 needed |
-| `13_body_adaptor_R`, `13_body_adaptor_L` | 1 + 1 | Root rib glued to the centre section, with lightening holes. Flat, magnet bosses up |
-| `14_wing_adaptor_R`, `14_wing_adaptor_L` | 1 + 1 | Root rib glued to the wing, with lightening holes. Flat, bosses up |
-| `15_root_pin_x4` | **6** | Ø4 × 9 mm, standing. 4 needed |
-| `16_belly_skid` | 1 | 1 mm shell. Stands on its long edge. PLA, or TPU for more grip and less noise |
+| `12_joint_key_x21` | **24** | 8 × 16 × 2 mm, flat. 21 needed |
+| `13_belly_skid` | 1 | 1 mm shell. Stands on its long edge. PLA, or TPU for more grip and less noise |
 
 ### TPU – `out/stl/TPU/`
 
 | File | Print | Notes |
 |---|---|---|
-| `17_hinge_link_x12` | **14** | 9.4 × 13 × 0.8 mm, flat. 12 needed. Strips cut from thin fibre-reinforced tape also work |
+| `14_hinge_link_x12` | **14** | 9.4 × 13 × 0.8 mm, flat. 12 needed. Strips cut from thin fibre-reinforced tape also work |
 
 ## 3. Print settings
 
@@ -141,8 +137,8 @@ wings; that is the price of the electronics bay and is cleaned up with a knife.
 
 | Part | Walls | Top/bottom | Infill |
 |---|---|---|---|
-| Nose | 2 | 3 | 25 % gyroid (nose weight) |
-| Adaptors, skid, deck, FC plate, horns, keys, pins | 3 | 3 | 100 % (all thin) |
+| Nose | 2 | 3 | 16 % gyroid (nose weight) |
+| Skid, deck, FC plate, horns, keys | 3 | 3 | 100 % (all thin) |
 | Motor cap, motor plate | 3 | 4 | 35 % |
 | TPU hinge links | 2 | 2 | 100 %, slow |
 
@@ -154,7 +150,7 @@ wings; that is the price of the electronics bay and is cleaned up with a knife.
 |---|---|---|
 | Video | DJI O4 Air Unit Lite | 30.5 × 30.5 mm board, M2 25.5 × 25.5 mm holes, 50 mm camera cable |
 | Flight controller | **BetaFPV F405 AIO 2–4S 20 A** with your INAV servo target | ESC on board. 26 × 26 mm M2 holes. Check its 5 V BEC can supply two servos and the receiver |
-| Alternative | SpeedyBee F405 Wing Mini + 20–30 A ESC | About 15 g heavier; the FC plate takes its 25.5 mm pattern too |
+| Alternative | SpeedyBee F405 Wing Mini + 20–30 A ESC | About 13 g heavier overall; the FC plate takes its 25.5 mm pattern too |
 | Motor | 1404, 3800–4600 KV | Mount takes M2 on 9 × 9 up to 12 × 12 mm |
 | Prop | 4 inch, e.g. 4 × 2.4 or 4 × 2.5 | Pusher: mount it so it blows backwards |
 | Battery | Tattu 3S 750 mAh, 58 × 31 × 21 mm | Front edge 57–62 mm behind the nose face (see section 7) |
@@ -166,7 +162,6 @@ wings; that is the price of the electronics bay and is cleaned up with a knife.
 | Item | Qty |
 |---|---|
 | Carbon tube Ø5 × 3 mm, **400 mm** (main spar – the only carbon part) | 1 |
-| Magnets Ø6 × 3 mm (wing roots) | 8 |
 | Magnets Ø5 × 2 mm (hatch) | 4 |
 | M2 × 4 mm screws (motor to plate) | 4 |
 | M2 × 8 mm self-tapping screws (plate to cap) | 2 |
@@ -187,44 +182,43 @@ Dry-fit every step before gluing.
    into its elevon. Add glue to the face and push the outer panel on. The elevon is still attached to
    the wing by its top skin at this point, so everything lines up by itself.
 2. **Winglet.** Two flat keys, glue the joint face.
-3. **Wing adaptor.** Glue two root pins and two Ø6 × 3 magnets into the wing adaptor. Glue the
-   adaptor onto the wing root; its four bosses drop into the four round pockets.
-4. **Cut the elevon free.** On the top surface, cut through the skin along the hinge line with a
-   sharp knife – the V-groove underneath guides the blade. At the outer end, cut across the chord
-   from the end of the groove to the small notch in the trailing edge. Sand the two top edges until
-   there is a gap of about 1 mm.
-5. **Hinge.** Glue six TPU links into the slots in the elevon (three per panel, directly under the top
+3. **Cut the elevon free.** On the top surface, cut through the skin along the hinge line with a
+   sharp knife – the V-groove underneath guides the blade. At both ends, cut across the chord from the
+   end of the groove to the small notch in the trailing edge; the inner notch is 1.5 mm from the root,
+   so the elevon stays clear of the body. Sand the two top edges until there is a gap of about 1 mm.
+4. **Hinge.** Glue six TPU links into the slots in the elevon (three per panel, directly under the top
    skin), then into the matching slots in the wing. The bevel under the hinge gives the down-travel.
    A strip of tape along the top works instead of, or as well as, the links.
-6. **Horn.** Glue the horn into the pocket in the elevon, holes forward, above the hinge line.
-7. **Servo.** Centre it with a servo tester. Lay it flat in the pocket with the output shaft towards
-   the wing tip and the arm pointing up. Push the lead through the channel to the root – it is an
-   8.6 × 3.6 mm slot, so a standard servo plug passes. Fix the servo with a few drops of hot glue.
-8. **Leading edge.** Run a strip of clear tape along the leading edge of both panels. The skin is a
+5. **Horn.** Glue the horn into the pocket in the elevon, holes forward, above the hinge line.
+6. **Servo.** Centre it with a servo tester. Lay it flat in the pocket with the output shaft towards
+   the wing tip and the arm pointing up. Push the lead through the channel until it comes out of the
+   root – it is an 8.6 × 3.6 mm slot, so a standard servo plug passes. Fix the servo with a few drops
+   of hot glue.
+7. **Leading edge.** Run a strip of clear tape along the leading edge of both panels. The skin is a
    single foamed wall and this is what stops dents.
 
 ### Centre section
 
-9. **Centre section.** Glue three flat keys into the front piece and push the rear piece on with glue on
+8. **Centre section.** Glue three flat keys into the front piece and push the rear piece on with glue on
    the face. Then glue two flat keys into the front face and push the nose on.
-10. **Spar.** Slide the 400 mm tube through until 140 mm sticks out each side. Glue it **in the centre
-    section only**.
-11. **Body adaptors.** Glue two Ø6 × 3 magnets into each body adaptor, with the polarity that attracts
-    the wing adaptor. Slide each adaptor over the spar and glue it to the side of the centre section.
-12. **Skid.** Glue the belly skid under the centre line with UHU Por so it can be replaced.
-13. **Motor.** Epoxy the motor cap into the square socket at the tail, notch up. Screw the motor to
+9. **Spar.** Slide the 400 mm tube through until 140 mm sticks out each side and glue it in the centre
+   section.
+10. **Skid.** Glue the belly skid under the centre line with UHU Por so it can be replaced.
+11. **Motor.** Epoxy the motor cap into the square socket at the tail, notch up. Screw the motor to
     the motor plate from behind (4 × M2 × 4), then the plate to the cap (2 × M2 × 8). Lay the motor
     wires in the open trough on top of the pod and cover it with tape.
-14. **Hatch.** Glue two magnets into the pockets behind the bay and two into the hatch (check polarity).
+12. **Hatch.** Glue two magnets into the pockets behind the bay and two into the hatch (check polarity).
 
-### Fitting and removing a wing
+### Gluing on the wings
 
-Feed the servo lead through the slot in the adaptors into the bay, then slide the wing onto the spar
-until the pins engage and the magnets snap. To remove it, unplug the servo and pull the wing straight
-off sideways. A wing that hits something comes off instead of breaking the centre section.
+13. Glue three flat keys into each side of the centre section.
+14. Feed the servo lead through the slot in the side of the body into the bay.
+15. Put medium CA on the root face and on the spar, then slide the wing onto the spar and keys until the
+    root sits flat against the body. Keep glue off the last 1.5 mm behind the hinge so the elevon stays
+    free. Hold it for a minute and check that both wings sit at the same angle seen from the front.
 
-The magnet joint is unproven: for the first flights, and for hard aerobatics, add one strip of tape
-across the underside of each root joint.
+The spar is glued through the body and into both wings, and each root has three keys, so no tape is
+needed at the root.
 
 ## 6. Electronics installation
 
@@ -254,9 +248,9 @@ is no airflow: do not leave the air unit powered for more than a minute or two w
   of the centreline. Balance on two fingertips on the bumps, battery in, hatch on.
 - Usable range for first flights: 157–163 mm. Never further back than 165 mm.
 - The Tattu pack is 21 mm high and only fits under the hatch with its front edge 57–62 mm behind the nose
-  face. With the AIO and the nose at 25 % infill, the calculated CG is 161 mm with the battery at 58 mm.
+  face. With the AIO and the nose at 16 % infill, the calculated CG is 161 mm with the battery at 58 mm.
   If your model comes out tail-heavy with the battery at 57 mm, add weight in the nose; do not fly it
-  tail-heavy. With the Wing Mini + ESC instead, print the nose at about 20 % infill.
+  tail-heavy. With the Wing Mini + ESC instead, print the nose at about 10 % infill.
 - Elevons: **start neutral, no up-reflex.** The airfoil is reflexed and the wing has 2.5° washout.
 - INAV mixer: start with pitch 60 %, roll 30 %. The elevons are large and roll is sensitive.
 - Check that the elevons move the right way in MANUAL and that stabilisation corrects the right way in
@@ -267,23 +261,23 @@ is no airflow: do not leave the air unit powered for more than a minute or two w
 
 | Group | g |
 |---|---|
-| Nose (PLA, 25 % infill – includes about 8 g of nose weight) | 32 |
-| Centre front + rear, hatch | 50 |
-| Wing panels (4) and winglets (2), vase mode | 63 |
-| Root adaptors (4, with lightening holes), skid | 19 |
-| Other small PLA / TPU parts | 15 |
-| **Printed total** | **≈ 179** |
+| Nose (PLA, 16 % infill – includes about 4 g of nose weight) | 28 |
+| Centre front + rear, hatch | 51 |
+| Wing panels (4) and winglets (2), vase mode | 65 |
+| Skid | 4 |
+| Other small PLA / TPU parts, joint keys | 15 |
+| **Printed total** | **≈ 162** |
 | Electronics (BetaFPV F405 AIO), motor, prop, servos | 48 |
-| Carbon, magnets, screws, glue, tape | 31 |
+| Carbon, hatch magnets, screws, glue, tape | 27 |
 | Battery (Tattu 3S 750) | 68 |
-| **Flying weight** | **≈ 326** |
+| **Flying weight** | **≈ 305** |
 
-Printed weights are Bambu Studio's filament figures with the Bambu PLA Aero preset. The removable wing
-roots (adaptors and magnets) cost about 20 g. Because the nose carries ballast to reach the CG, weight
-saved behind the CG counts double and weight saved ahead of it is mostly put back as nose weight.
+Printed weights are Bambu Studio's filament figures with the Bambu PLA Aero preset. Because the nose
+carries ballast to reach the CG, weight saved behind the CG counts double and weight saved ahead of it
+is mostly put back as nose weight.
 
 Run `.venv/bin/python cad/massprops.py` for the full table and the battery position it implies.
-Weigh your printed wings: an inner panel should be about 16 g, an outer panel about 12 g. Much more
+Weigh your printed wings: an inner panel should be about 17 g, an outer panel about 12 g. Much more
 means the LW-PLA is not foaming enough.
 
 ## 9. What to check on your own parts

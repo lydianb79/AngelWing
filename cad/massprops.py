@@ -24,8 +24,7 @@ HARDWARE = [
     ("BetaFPV F405 AIO + receiver + wiring", 12.5, P.FC["x0"] + 18),
     ("2 servos ES9051 + extension leads", 13.0, 185),
     ("CF spar tube 5x3x400", 7.8, P.SPAR["x"]),
-    ("14 more joint keys, 3 root pins, 11 hinge links", 5.5, 240),
-    ("8 root magnets 6x3", 5.2, 167),
+    ("20 more joint keys, 11 hinge links", 6.5, 200),
     ("Motor 1404 with leads", 11.0, P.POD["x1"] + 16),
     ("Prop 4 in + nut", 2.2, P.POD["x1"] + 25),
     ("Screws, magnets, pushrods", 6.0, 220),
@@ -35,9 +34,9 @@ BATTERY_G = 68.0
 
 
 # filament weights reported by Bambu Studio for the sliced projects (A1, Bambu PLA Aero / PLA Basic), grams per part
-SLICED = {"01_nose": 32.4, "02a_centre_front": 24.3, "02b_centre_rear": 16.6, "03_wing_inner": 16.4, "04_wing_outer": 12.3,
-          "05_winglet": 2.85, "06_hatch": 9.4, "16_belly_skid": 3.7}
-SMALL_PLA_FACTOR = 1.202      # calibrated so the small PLA parts add up to the sliced plate (28.9 g)
+SLICED = {"01_nose": 28.2, "02a_centre_front": 24.6, "02b_centre_rear": 16.8, "03_wing_inner": 17.2, "04_wing_outer": 12.3,
+          "05_winglet": 2.85, "06_hatch": 9.4, "13_belly_skid": 3.7}
+SMALL_PLA_FACTOR = 1.249      # calibrated so the small PLA parts add up to the sliced plate (14.5 g without the skid)
 
 
 def part_mass(r):

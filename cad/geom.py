@@ -17,9 +17,9 @@ X_NOSE = 70.0                    # nose / centre joint
 NOSE, BLEND, XTE = 84.0, 94.0, 299.0
 WASHOUT = radians(2.5)
 TE_HALF = 0.45                   # half trailing-edge thickness (mm)
-Y_WING = Y_ROOT + 3.2            # wing root face: two 1.6 mm PLA adaptor ribs sit between body and wing
+Y_WING = Y_ROOT                  # wing root face: glued directly to the side of the centre body
 HINGE = 0.76
-ELEVON = (Y_WING, F - 6.0)       # elevon runs from the wing root to just before the winglet blend
+ELEVON = (Y_ROOT + 1.5, F - 6.0) # elevon: 1.5 mm clear of the body side, to just before the winglet blend
 STATIC_MARGIN = 0.08
 
 

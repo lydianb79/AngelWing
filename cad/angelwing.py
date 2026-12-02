@@ -225,11 +225,6 @@ def groove():
     return cq.Workplane("XZ").polyline(pts).close().extrude(3.5, both=True).val()
 
 
-def root_z(x):
-    return G.zmid(G.Y_ROOT + ADAPTOR_T, x)
-
-
-ROOT_BOSSES = [(x, 4.5) for x in ROOT_MAGNETS_X] + [(x, 3.5) for x in ROOT_PEGS_X]   # (x, radius) on the wing adaptor
 
 
 # ---------------------------------------------------------------- centre body (nose + centre + hatch + skid)
@@ -276,12 +271,10 @@ def build_core():
         cutters.append(channel(sg))
         for ky in NOSE_KEYS_Y:
             cutters += key_slot((G.X_NOSE, sg * ky, G.zmid(ky, G.X_NOSE)), (1, 0, 0), (0, 1, 0), (0, 0, 1), "mid", slit=False)
+        for x in ROOT_KEYS_X:                           # keys of the glued wing root
+            cutters += key_slot((x, sg * yr, G.zmid(yr, x)), (0, sg, 0), (1, 0, 0), (0, 0, 1), "mid", slit=False)
     for ky in MID_KEYS_Y:                               # keys between the front and rear centre pieces
         cutters += key_slot((X_MID, ky, G.zmid(abs(ky), X_MID)), (1, 0, 0), (0, 1, 0), (0, 0, 1), "mid", slit=False)
-        for x in ROOT_PEGS_X:                           # sockets for the root pins
-            cutters.append(cyl((x, sg * (yr - 5.0), root_z(x)), (x, sg * (yr + 0.1), root_z(x)), 2.25))
-        for x in ROOT_MAGNETS_X:                        # pockets for the body adaptor magnet bosses
-            cutters.append(cyl((x, sg * (yr - 2.2), root_z(x)), (x, sg * (yr + 0.1), root_z(x)), 4.8))
     cutters.append(box(POD["x1"] - 13.5, POD["x1"] + 1, -5.65, 5.65, POD["z"] - 5.65, POD["z"] + 5.65))   # motor mount socket
     core = cut_all(raw, cutters)
     for sg in (-1, 1):                                  # CG bumps on the underside
@@ -399,7 +392,7 @@ def build_wing():
              box(SPAR["x"] - 4.6, SPAR["x"] + 4.6, 0, SPAR["half"] + 3, -80, 80),
              prism([(ca.x + cn.x, ca.y + cn.y), (cb.x + cn.x, cb.y + cn.y), (cb.x - cn.x, cb.y - cn.y), (ca.x - cn.x, ca.y - cn.y)])]
     clear += [box(x - 3.2, x + 3.2, Y_SPLIT - 19, Y_SPLIT + 11, -80, 80) for x in SPLIT_KEYS_X]
-    clear += [box(x - r - 2.5, x + r + 2.5, 0, Y_W + 4.5, -80, 80) for x, r in ROOT_BOSSES]
+    clear += [box(x - 6.5, x + 6.5, 0, Y_W + 11, -80, 80) for x in ROOT_KEYS_X]
     rib_zone = cut_all(under.intersect(planform), clear)
     n_ribs = 0
     for fam in (RIB_A, RIB_B):
@@ -431,7 +424,8 @@ def build_wing():
     apex = p0 + w * 0.6                               # the skin bulges up to 0.43 mm above the straight hinge line
     wedge = halfspace(apex, h, nv, span).cut(halfspace(apex, h, nt, span))
     cut.append(wedge.intersect(under).intersect(box(-50, 500, Y_W - 3, a1, -80, 80)))
-    cut.append(box(G.te(a1) - 1.5, G.te(a1) + 6, a1 - 0.4, a1 + 0.4, -80, 80))          # cut guide notch in the trailing edge
+    for ae in (a0, a1):                                # cut guide notches in the trailing edge, both elevon ends
+        cut.append(box(G.te(ae) - 1.5, G.te(ae) + 6, ae - 0.4, ae + 0.4, -80, 80))
     link_top, link_bot = sunk(TOP_SKIN - 0.05), sunk(TOP_SKIN + HINGE_LINK["t"] + 0.3)
     for s0 in HINGE_S:
         s1 = s0 + 7 + HINGE_LINK["w"] + 0.6
@@ -449,11 +443,10 @@ def build_wing():
     cut += key_slot((xe, Y_SPLIT, G.zmid(Y_SPLIT, xe)), (0, 1, 0), (1, 0, 0), (0, 0, 1), "mid")
     cut += winglet_keys(panel=True)
 
-    # 7. wing root: pockets for the bosses of the PLA wing adaptor
-    for x, r in ROOT_BOSSES:
-        z = root_z(x)
-        cut.append(cyl((x, Y_W - 0.2, z), (x, Y_W + 2.4, z), r + 0.25))
-        cut.append(plate([(x, Y_W - 0.2, z), (x, Y_W + 2.4, z), (x, Y_W + 2.4, -40), (x, Y_W - 0.2, -40)], SLIT))
+    # 7. glued wing root: three flat keys, slits to the underside
+    for x in ROOT_KEYS_X:
+        assert G.surf(Y_W, x, 1) - G.surf(Y_W, x, -1) > KEY["t"] + 6.0, x
+        cut += key_slot((x, Y_W, G.zmid(Y_W, x)), (0, 1, 0), (1, 0, 0), (0, 0, 1), "mid")
 
     body = cut_all(raw, cut).clean()
     inner = body.intersect(box(-50, 500, 0, Y_SPLIT, -80, 80))
@@ -462,66 +455,6 @@ def build_wing():
     winglet = cut_all(loft(stw), winglet_keys()).clean()
     print("ribs: %d" % n_ribs)
     return inner, outer, winglet
-
-
-def build_adaptors():
-    """PLA root ribs: body adaptor (glued to the centre section) and wing adaptor (glued to the wing root).
-    Spar + two pins locate the wing, magnets hold it: the wing pulls off sideways without tools."""
-    yr, t = G.Y_ROOT, ADAPTOR_T
-    root = loft([54, 58, 60, 61.6, 63.2, 66, 70])
-    p0, p1, h, nv, w = hinge_frame()
-    spar, chan = spar_hole(), channel(1)
-    body = root.intersect(box(-50, 500, yr, yr + t, -80, 80))
-    wing = root.intersect(box(-50, 500, yr + t, yr + 2 * t, -80, 80)).cut(halfspace(p0 - nv * 0.8, h, nv, (p1 - p0).Length))
-    for x in ROOT_MAGNETS_X:
-        body = body.fuse(cyl((x, yr - 2.0, root_z(x)), (x, yr, root_z(x)), 4.5))
-    for x, r in ROOT_BOSSES:
-        wing = wing.fuse(cyl((x, yr + 2 * t, root_z(x)), (x, yr + 2 * t + 2.0, root_z(x)), r))
-    for x in ROOT_MAGNETS_X:
-        z = root_z(x)
-        body = body.cut(cyl((x, yr - 1.6, z), (x, yr + t + 0.1, z), 3.08))
-        wing = wing.cut(cyl((x, yr + t - 0.1, z), (x, yr + 2 * t + 1.6, z), 3.08))
-    for x in ROOT_PEGS_X:
-        z = root_z(x)
-        body = body.cut(cyl((x, yr - 1, z), (x, yr + t + 1, z), 2.15))
-        wing = wing.cut(cyl((x, yr + t - 0.1, z), (x, yr + 2 * t + 1.6, z), 2.08))
-    body = cut_all(body.cut(spar).cut(chan), adaptor_holes(G.te(yr) - 8.0)).clean()
-    wing = cut_all(wing.cut(spar).cut(chan), adaptor_holes(p0.x - 0.8 - ADAPTOR_RIM - 1.0)).clean()
-    x = ROOT_PEGS_X[0]
-    pin = cyl((x, yr + t - 4.4, root_z(x)), (x, yr + 2 * t + 1.5, root_z(x)), 1.95).fuse(
-        Solid.makeCone(1.95, 1.2, 1.2, Vector(x, yr + t - 4.4, root_z(x)), Vector(0, -1, 0))).clean()
-    return body, wing, pin
-
-
-def adaptor_holes(x_end):
-    """lightening holes through the root adaptors: the root section inset by ADAPTOR_RIM, with a web left
-    around every pin, magnet, the spar and the wire channel, and long gaps split by 2.5 mm webs."""
-    y, rim = G.Y_ROOT + ADAPTOR_T, ADAPTOR_RIM
-    a, b = SERVO_P0, BAY_P1
-    x_chan = b[0] + (a[0] - b[0]) * (y - b[1]) / (a[1] - b[1])
-    keep = sorted([(x, r + rim) for x, r in ROOT_BOSSES] + [(SPAR["x"], (SPAR["d"] + FIT) / 2 + rim), (x_chan, 5.5 + rim)])
-    edges, x = [], G.le(y) + 6.0
-    for xc, half in keep:
-        if xc - half > x:
-            edges.append((x, xc - half))
-        x = max(x, xc + half)
-    edges.append((x, x_end))
-    holes = []
-    for x0, x1 in edges:
-        n = max(1, round((x1 - x0) / 26.0))
-        step = (x1 - x0 + 2.5) / n
-        for k in range(n):
-            a0, a1 = x0 + k * step, x0 + k * step + step - 2.5
-            if a1 - a0 < 4.0:
-                continue
-            xs = [a0 + (a1 - a0) * i / 8 for i in range(9)]
-            top = [G.surf(y, xx, 1) - rim for xx in xs]
-            bot = [G.surf(y, xx, -1) + rim for xx in xs]
-            if min(t - u for t, u in zip(top, bot)) < 2.5:
-                continue
-            pts = list(zip(xs, top)) + list(zip(reversed(xs), reversed(bot)))
-            holes.append(cq.Workplane("XZ").polyline(pts).close().extrude(12, both=True).val().translate(Vector(0, y, 0)))
-    return holes
 
 
 # ---------------------------------------------------------------- PLA / TPU hardware
@@ -672,7 +605,6 @@ def main():
     else:
         inner, outer, winglet = build_wing()
     skid = build_skid()
-    body_ad, wing_ad, pin = build_adaptors()
     deck, fcp = build_deck(), build_fc_plate()
     cap, mplate = build_motor_mount()
     horn, key = build_horn(), build_key()
@@ -698,14 +630,9 @@ def main():
         "10_motor_plate": (mplate, "PLA", GREY, [(Y, 90)], (85, 0, 0)),
         "11_horn_R": (horn, "PLA", BLACK, [(X, 90)], (20, 60, 35)),
         "11_horn_L": (mirror_y(horn), "PLA", BLACK, [(X, 90)], (20, -60, 35)),
-        "12_joint_key_x15": (key, "PLA", BLACK, [(Y, 90)], (0, 85, 0)),
-        "13_body_adaptor_R": (body_ad, "PLA", RED, [(X, -90)], (0, 20, 0)),
-        "13_body_adaptor_L": (mirror_y(body_ad), "PLA", RED, [(X, 90)], (0, -20, 0)),
-        "14_wing_adaptor_R": (wing_ad, "PLA", RED, [(X, 90)], (0, 40, 0)),
-        "14_wing_adaptor_L": (mirror_y(wing_ad), "PLA", RED, [(X, -90)], (0, -40, 0)),
-        "15_root_pin_x4": (pin, "PLA", BLACK, [(X, 90)], (0, 30, 0)),
-        "16_belly_skid": (skid, "PLA", RED, [(X, 90), (Z, 90)], (0, 0, -45)),
-        "17_hinge_link_x12": (link, "TPU", BLACK, link_flat, (0, 60, 30)),
+        "12_joint_key_x21": (key, "PLA", BLACK, [(Y, 90)], (0, 85, 0)),
+        "13_belly_skid": (skid, "PLA", RED, [(X, 90), (Z, 90)], (0, 0, -45)),
+        "14_hinge_link_x12": (link, "TPU", BLACK, link_flat, (0, 60, 30)),
     }
     asm = cq.Assembly(name="AngelWing_Seraph_600")
     report, tess = [], []

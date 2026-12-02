@@ -14,10 +14,10 @@ and a 1404 motor. Designed for the Bambu Lab A1 in LW-PLA and PLA.
 | Wingspan | 600 mm |
 | Length | 308 mm |
 | Wing area | 10.5 dm² |
-| Estimated flying weight | ≈ 326 g |
-| Estimated wing loading | ≈ 31 g/dm² |
+| Estimated flying weight | ≈ 305 g |
+| Estimated wing loading | ≈ 29 g/dm² |
 | Centre of gravity | 161 mm behind the nose face (two bumps on the underside) |
-| Print time | ≈ 16 h on a Bambu Lab A1 |
+| Print time | ≈ 15 h on a Bambu Lab A1 |
 
 ## What is special about it
 
@@ -25,7 +25,7 @@ and a 1404 motor. Designed for the Bambu Lab A1 in LW-PLA and PLA.
   unbroken line per layer. Ribs, the spar tube and the key slots are formed by 0.12 mm slits in the model.
 - **One carbon part.** A single Ø5 × 400 mm tube is the spar. Everything else is printed.
 - **Parts that only fit one way.** Printed joint keys locate every glue joint.
-- **Removable wings.** PLA root ribs with pins and magnets; the wings slide off the spar.
+- **Keyed glue joints everywhere.** Wings slide onto the through-spar and three keys per root; no tape needed.
 - **Elevons printed in place.** They are cut free along a groove and hinged with printed TPU links.
 - **Cooling tunnel for the O4 Lite.** Air enters beside the camera, passes over the air unit under the
   battery deck and leaves through the hatch.
@@ -46,7 +46,7 @@ with a 0.4 mm nozzle.
 |---|---|---|
 | `AngelWing_1_Wings_LW-PLA_spiral-vase.3mf` | Inner wings, outer wings, winglets (6 plates) | LW-PLA, spiral vase |
 | `AngelWing_2_Body_LW-PLA_normal.3mf` | Centre body front and rear, hatch (3 plates) | LW-PLA, 1 wall + 3 % infill |
-| `AngelWing_3_Hard-parts_PLA.3mf` | Nose, root adaptors, small parts, skid, keys and pins (4 plates) | PLA |
+| `AngelWing_3_Hard-parts_PLA.3mf` | Nose, small parts and skid, joint keys (3 plates) | PLA |
 | `AngelWing_4_Hinge-links_TPU.3mf` | Hinge links (1 plate) | TPU |
 
 The filament presets are Bambu PLA Aero, PLA Basic and TPU 95A. With another LW-PLA, change the filament
@@ -57,7 +57,7 @@ The same parts are in [`out/stl/`](out/stl) as single STLs in print orientation,
 
 ## Build it
 
-- **[Visual build steps](preview/build.html)** – 13 steps as interactive 3D views. Download the repository
+- **[Visual build steps](preview/build.html)** – 11 steps as interactive 3D views. Download the repository
   and open the file in a browser.
 - **[BUILD_GUIDE.md](BUILD_GUIDE.md)** – print settings, parts list, assembly text, electronics, CG and setup.
 
@@ -75,8 +75,8 @@ The same parts are in [`out/stl/`](out/stl) as single STLs in print orientation,
 | Battery | Tattu 3S 750 mAh (58 × 31 × 21 mm) |
 | Servos | 2 × EMAX ES9051 or the same size |
 | Carbon | 1 tube Ø5 × 3 mm, 400 mm |
-| Magnets | 8 × Ø6 × 3 mm, 4 × Ø5 × 2 mm |
-| Filament | ≈ 115 g LW-PLA, ≈ 72 g PLA, a few grams of TPU |
+| Magnets | 4 × Ø5 × 2 mm (hatch) |
+| Filament | ≈ 116 g LW-PLA, ≈ 54 g PLA, a few grams of TPU |
 
 The full list with screws and glue is in the build guide.
 
@@ -115,6 +115,5 @@ also writes `out/step/AngelWing_assembly.step`, which is too large for GitHub (a
 ## Known limits
 
 - Not printed and not flown. The airfoil is a custom reflexed section, not a published one.
-- The magnetic wing joint is unproven; tape the root joints for first flights.
-- At about 326 g it is a fast wing: expect a stall speed around 28 km/h and a firm hand launch.
+- At about 305 g it is a fast wing: expect a stall speed around 27 km/h and a firm hand launch.
 - The camera pocket is sized from published O4 Lite dimensions, which disagree; measure your camera first.
