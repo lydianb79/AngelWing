@@ -87,6 +87,24 @@ def resolve(kind, name):
     return d
 
 
+PLATE = "Textured PEI Plate"        # the plate the A1 ships with
+
+
+def finish_project_settings(text, proj):
+    """what Bambu Studio itself writes when you change settings in the app: the plate type, and the list of
+    process settings that differ from the system preset (first entry; then filament and printer, unchanged)."""
+    cfg = json.loads(text)
+    system = resolve("process", proj["process"])
+
+    def norm(v):
+        return [str(x) for x in v] if isinstance(v, list) else [str(v)]
+    # keys missing from the preset files take the app's built-in default: list those overrides too
+    changed = sorted(k for k, v in proj["settings"].items() if k not in system or norm(v) != norm(system[k]))
+    cfg["curr_bed_type"] = PLATE
+    cfg["different_settings_to_system"] = [";".join(changed), "", ""]
+    return json.dumps(cfg, indent=4)
+
+
 def write_presets(work, proj):
     machine, process, filament = resolve("machine", MACHINE), resolve("process", proj["process"]), resolve("filament", proj["filament"])
     process.update(proj["settings"])
@@ -302,6 +320,7 @@ def main():
         assert code == 0 and os.path.exists(os.path.join(work, "seed.3mf")), log
         with zipfile.ZipFile(os.path.join(work, "seed.3mf")) as z:
             settings = z.read("Metadata/project_settings.config").decode()
+        settings = finish_project_settings(settings, proj)
         # 2. assemble all plates
         plates, summary = [], []
         for pi, (plate_name, plate) in enumerate(proj["plates"]):

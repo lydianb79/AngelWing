@@ -108,11 +108,10 @@ slots only work because every layer is one closed line. Print **one part per pla
 | Slice gap closing radius (Quality → Precision) | **0.001 mm** – the rib slits are only 0.12 mm wide and the default of 0.049 closes them |
 | Bottom shell layers | 3 |
 | Layer height / line width | 0.24 mm / 0.42 mm |
-| Nozzle temperature | 240–250 °C (foaming range – calibrate) |
-| Flow ratio | ≈ 0.50–0.55 once foaming (calibrate) |
-| Bed | 55–60 °C, textured PEI, glue stick |
-| Speed | 30–40 mm/s outer wall |
-| Part cooling | 0–20 % |
+| Filament preset (baked in) | Bambu PLA Aero: 220 °C, flow 0.6, fan 60–80 % – Bambu's own tuning for PLA Aero |
+| Other LW-PLA (e.g. colorFabb) | Change the filament preset: about 240–250 °C, flow 0.50–0.55, fan 0–20 % (calibrate) |
+| Bed | Textured PEI plate (baked in), 65 °C from the filament preset, glue stick for the tall parts |
+| Speed | 40 mm/s outer wall, acceleration 2000–3000 mm/s² |
 | Brim | 5 mm outer brim |
 
 How it works: each rib is a 0.12 mm slit running from the underside up to 0.8 mm below the top skin.
@@ -125,8 +124,8 @@ for two hairlines: one from the servo pocket to the root (the wire channel) and 
 there, that the spar tube is round and takes the carbon tube, and that the two beads of each rib have
 fused. If ribs are missing, the gap closing radius is still at its default.
 
-Calibration: print a single-wall cube at 250 °C and lower the flow ratio until the wall measures
-0.45–0.50 mm. Use that flow for all LW-PLA parts.
+Calibration (only needed with a different LW-PLA than Bambu PLA Aero): print a single-wall cube at
+250 °C and lower the flow ratio until the wall measures 0.45–0.50 mm. Use that flow for all LW-PLA parts.
 
 ### LW-PLA normal mode (centre section, hatch)
 
@@ -140,9 +139,10 @@ wings; that is the price of the electronics bay and is cleaned up with a knife.
 | Part | Walls | Top/bottom | Infill |
 |---|---|---|---|
 | Nose | 2 | 3 | 21 % gyroid (nose weight) |
-| Skid, deck, FC plate, horns, keys | 3 | 3 | 100 % (all thin) |
-| Motor cap, motor plate | 3 | 4 | 35 % |
-| TPU hinge links | 2 | 2 | 100 %, slow |
+| Servo lids | 2 | 3 top / 2 bottom | 15 % gyroid |
+| Skid, deck, FC plate, horns, backplates, keys | 3 | 4 | 100 % (all thin) |
+| Motor cap, motor plate | 3 | 4 | 35 % gyroid |
+| TPU hinge links | 2 | 5 top / 3 bottom | 100 % (Bambu TPU 95A preset; feed TPU from the external spool holder, not the AMS lite) |
 
 ## 4. Parts list
 

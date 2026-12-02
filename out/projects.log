@@ -1,0 +1,22 @@
+
+== 1_Wings_LW-PLA_spiral-vase  ->  projects/AngelWing_1_Wings_LW-PLA_spiral-vase.3mf  (exit 0)
+  plate 1 Inner wing RIGHT        1 object(s)  time 1h 54m 13s   filament 17.29 g | vase: 434 layers, 0 interrupted, 0 incomplete (worst coverage 100 %) 
+  plate 2 Inner wing LEFT         1 object(s)  time 1h 54m 15s   filament 17.29 g | vase: 434 layers, 0 interrupted, 0 incomplete (worst coverage 100 %) 
+  plate 3 Outer wing RIGHT        1 object(s)  time 1h 25m 7s    filament 12.26 g | vase: 481 layers, 0 interrupted, 0 incomplete (worst coverage 96 %) 
+  plate 4 Outer wing LEFT         1 object(s)  time 1h 25m 8s    filament 12.26 g | vase: 481 layers, 0 interrupted, 0 incomplete (worst coverage 96 %) 
+  plate 5 Winglet RIGHT           1 object(s)  time 30m 35s      filament 2.85 g | vase: 232 layers, 0 interrupted, 0 incomplete (worst coverage 100 %) 
+  plate 6 Winglet LEFT            1 object(s)  time 30m 37s      filament 2.85 g | vase: 232 layers, 0 interrupted, 0 incomplete (worst coverage 100 %) 
+
+== 2_Body_LW-PLA_normal  ->  projects/AngelWing_2_Body_LW-PLA_normal.3mf  (exit 0)
+  plate 1 Centre body FRONT       1 object(s)  time 2h 35m 1s    filament 24.64 g
+  plate 2 Centre body REAR        1 object(s)  time 1h 46m 35s   filament 16.82 g
+  plate 3 Hatch                   1 object(s)  time 52m 49s      filament 9.40 g
+
+== 3_Hard-parts_PLA  ->  projects/AngelWing_3_Hard-parts_PLA.3mf  (exit 0)
+  plate 1 Nose (21 % infill = nose weight)  1 object(s)  time 1h 10m 16s   filament 30.69 g
+  plate 2 Small parts + belly skid 11 object(s)  time 53m 29s      filament 23.83 g
+  plate 3 24 joint keys          24 object(s)  time 18m 17s      filament 7.43 g
+
+== 4_Hinge-links_TPU  ->  projects/AngelWing_4_Hinge-links_TPU.3mf  (exit 0)
+  plate 1 14 hinge links         14 object(s)  time 8m 18s       filament 1.75 g
+exit 0
